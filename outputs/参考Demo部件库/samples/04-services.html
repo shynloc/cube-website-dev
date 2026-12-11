@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>服务卡与详情弹窗 · AI³ 参考部件</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/pillars-icons.css" />
+    <link rel="stylesheet" href="../css/services.css" />
+    <link rel="stylesheet" href="../css/dialogs-reveal.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <style>
+      .sample-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 4%;
+        font:
+          13px/1.5 system-ui,
+          sans-serif;
+        color: #dce3ee;
+        background: #192134;
+        border-bottom: 1px solid #516074;
+      }
+      .sample-bar a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sample-bar">
+      <a href="../index.html">← 部件目录</a><span>04　服务卡与详情弹窗</span>
+    </div>
+    <main>
+      <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+        <defs>
+          <pattern
+            id="etch"
+            width="4"
+            height="4"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(40)"
+          >
+            <path d="M0 0V4" stroke="#d8b77b" stroke-width=".55" opacity=".5" />
+          </pattern>
+          <symbol id="draft" viewBox="0 0 120 120">
+            <circle class="fine draft" cx="60" cy="60" r="49" />
+            <path
+              class="fine"
+              d="M10 60h100M60 9v102M15 22h90M15 98h90M22 15v90M98 15v90M6 32h13m82 56h13M34 6v12m52 84v12"
+            />
+            <path class="fine" d="M19 19l82 82M101 19L19 101" opacity=".3" />
+            <g class="dot">
+              <circle cx="22" cy="22" r="1.4" />
+              <circle cx="98" cy="98" r="1.4" />
+              <circle cx="22" cy="98" r="1.4" />
+              <circle cx="98" cy="22" r="1.4" />
+            </g>
+          </symbol>
+          <symbol id="i-tech" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <path class="fill" d="M60 18 97 39v42L60 102 23 81V39z" />
+            <path
+              class="bold"
+              d="M60 18 97 39v42L60 102 23 81V39zM23 39l37 22 37-22M60 61v41"
+            />
+            <path d="m41 29 37 22v41M79 29 42 51v41M23 60l37 22 37-22" />
+            <path
+              class="accent"
+              d="M60 40 79 51v21L60 83 42 72V51zM42 51l18 11 19-11M60 62v21"
+            />
+            <circle class="dot" cx="60" cy="61" r="3" />
+          </symbol>
+          <symbol id="i-content" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <path class="fill" d="M24 26h61l12 13v54H24z" />
+            <path
+              class="bold"
+              d="M24 26h61l12 13v54H24zM85 26v13h12M35 49h39M35 59h26M35 69h37M35 80h20"
+            />
+            <path d="M39 19h52l14 15v52M17 33v67h72" />
+            <path class="fill" d="m67 74 28-49 12 8-30 48-15 7z" />
+            <path
+              class="accent"
+              d="m67 74 28-49 12 8-30 48-15 7zM95 25l-5 9 12 7M67 74l10 7M62 88l5-14"
+            />
+            <circle class="dot" cx="62" cy="88" r="2" />
+          </symbol>
+          <symbol id="i-business" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <path
+              class="fill"
+              d="M23 78h15v22H23zM47 62h16v38H47zM72 42h16v58H72z"
+            />
+            <path
+              class="bold"
+              d="M23 78h15v22H23zM47 62h16v38H47zM72 42h16v58H72zM17 100h90M20 67l26-20 19 7 31-29M81 25h15v15"
+            />
+            <path d="M28 78v22M52 62v38M77 42v58M88 42l6 4v54M63 62l5 4v34" />
+            <path class="fine" d="M18 52h25M18 40h43M18 28h58" />
+            <circle class="dot" cx="46" cy="47" r="2.1" />
+            <circle class="dot" cx="65" cy="54" r="2.1" />
+          </symbol>
+          <symbol id="i-agent" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <path class="fill" d="M27 34 60 16l33 18v34L60 88 27 68z" />
+            <path
+              class="bold"
+              d="M27 34 60 16l33 18v34L60 88 27 68zM27 34l33 20 33-20M60 54v34"
+            />
+            <path
+              d="M38 42v19l11 7M82 42v19l-11 7M60 88v12M21 85l-9 8M99 85l9 8M60 100h-25m25 0h25"
+            />
+            <circle cx="60" cy="16" r="4" />
+            <circle cx="35" cy="100" r="4" />
+            <circle cx="85" cy="100" r="4" />
+            <path class="accent" d="M60 35v9M53 39h14" />
+            <path d="M40 30l20-11 20 11" />
+          </symbol>
+          <symbol id="i-pen" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <rect x="21" y="21" width="78" height="78" />
+            <path class="fill" d="m60 16 28 47-28 20-28-20zM52 83h16v14H52z" />
+            <path
+              class="bold"
+              d="m60 16 28 47-28 20-28-20zM60 16v43M52 83h16v14H52z"
+            />
+            <circle cx="60" cy="62" r="6" />
+            <path
+              class="accent"
+              d="M24 90C20 41 90 85 96 28M24 90l0-18M96 28v19"
+            />
+            <g class="dot">
+              <rect x="18" y="18" width="6" height="6" />
+              <rect x="96" y="18" width="6" height="6" />
+              <rect x="18" y="96" width="6" height="6" />
+              <rect x="96" y="96" width="6" height="6" />
+            </g>
+          </symbol>
+          <symbol id="i-film" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <path class="fill" d="M20 47h80v48H20zM20 47l-5-16 78-16 5 16z" />
+            <path
+              class="bold"
+              d="M20 47h80v48H20zM20 47l-5-16 78-16 5 16zM20 56h80M32 28l14 13M53 24l14 13M73 20l14 13"
+            />
+            <path class="accent" d="m51 64 21 12-21 12z" />
+            <path d="M26 88h14m40 0h14M30 100h60" />
+            <circle class="dot" cx="23" cy="47" r="3" />
+          </symbol>
+          <symbol id="i-human" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <path
+              class="fill"
+              d="M31 94c7-12 13-14 14-26-10-8-14-19-11-30 4-16 15-24 29-24 19 0 30 13 30 31l7 14-8 4-2 14-14 3 1 14 14 8H28z"
+            />
+            <path
+              class="bold"
+              d="M31 94c7-12 13-14 14-26-10-8-14-19-11-30 4-16 15-24 29-24 19 0 30 13 30 31l7 14-8 4-2 14-14 3 1 14 14 8H28z"
+            />
+            <path
+              class="fine"
+              d="M45 20v48m10-53v63m10-64v65m10-60v61m10-51v47M35 35h55M34 45h59M37 55h61M45 65h46M46 76h44M39 91h38M32 98h51"
+            />
+            <path d="M64 45h17M72 50h9M83 67h8" />
+            <circle class="dot" cx="79" cy="48" r="2" />
+          </symbol>
+          <symbol id="i-fde" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <path
+              class="fill"
+              d="M17 55 38 43l21 12v31L38 98 17 86zM62 31 83 19l21 12v55L83 98 62 86z"
+            />
+            <path
+              class="bold"
+              d="M17 55 38 43l21 12v31L38 98 17 86zM62 31 83 19l21 12v55L83 98 62 86zM17 55l21 12 21-12M38 67v31M62 31l21 12 21-12M83 43v55"
+            />
+            <path
+              d="M21 68l13 7M21 78l13 7M42 75l13-7M42 85l13-7M67 47l12 7M67 59l12 7M67 71l12 7M87 53l13-7M87 65l13-7M87 77l13-7"
+            />
+            <path class="accent" d="M38 43V23h24M58 19l5 4-5 4" />
+          </symbol>
+          <symbol id="i-people" viewBox="0 0 120 120">
+            <use href="#draft" />
+            <g class="fill">
+              <circle cx="60" cy="26" r="11" />
+              <circle cx="28" cy="39" r="8" />
+              <circle cx="92" cy="39" r="8" />
+              <path
+                d="M42 88V54c0-10 8-15 18-15s18 5 18 15v34zM14 86V61c0-9 6-14 14-14s14 5 14 14v25zM78 86V61c0-9 6-14 14-14s14 5 14 14v25z"
+              />
+            </g>
+            <path
+              class="bold"
+              d="M42 88V54c0-10 8-15 18-15s18 5 18 15v34zM14 86V61c0-9 6-14 14-14s14 5 14 14v25zM78 86V61c0-9 6-14 14-14s14 5 14 14v25z"
+            />
+            <ellipse
+              class="accent"
+              cx="60"
+              cy="88"
+              rx="51"
+              ry="12"
+              transform="rotate(-9 60 88)"
+            />
+            <circle class="dot" cx="60" cy="26" r="2" />
+          </symbol>
+        </defs>
+      </svg>
+      <section class="section services" id="services">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">03 / Products & services</div>
+              <h2>
+                <em>AI<sup>3</sup></em> 的产品与服务
+              </h2>
+            </div>
+            <p>
+              从创意构思到技术实现，从品牌传播到企业业务落地。我们围绕真实需求，探索适合不同阶段的
+              AI 产品与服务。
+            </p>
+          </div>
+          <div class="service-grid reveal" id="service-grid">
+            <button class="service" data-service="0">
+              <svg class="icon" viewBox="0 0 120 120">
+                <use href="#i-agent" />
+              </svg>
+              <div>
+                <span class="num">01 / AGENT</span>
+                <h3>AI Agent 与自动化</h3>
+                <p>让智能体进入具体业务场景，减少重复工作，提升协作效率。</p>
+              </div>
+              <span class="arrow">↗</span></button
+            ><button class="service" data-service="1">
+              <svg class="icon" viewBox="0 0 120 120">
+                <use href="#i-pen" />
+              </svg>
+              <div>
+                <span class="num">02 / DESIGN</span>
+                <h3>品牌与视觉设计</h3>
+                <p>从品牌策略、Logo、IP 形象到视觉系统，建立独特的品牌表达。</p>
+              </div>
+              <span class="arrow">↗</span></button
+            ><button class="service" data-service="2">
+              <svg class="icon" viewBox="0 0 120 120">
+                <use href="#i-film" />
+              </svg>
+              <div>
+                <span class="num">03 / AIGC</span>
+                <h3>AIGC 内容与视频</h3>
+                <p>商业宣传片、产品内容、图文与 AI 创意视频制作。</p>
+              </div>
+              <span class="arrow">↗</span></button
+            ><button class="service" data-service="3">
+              <svg class="icon" viewBox="0 0 120 120">
+                <use href="#i-human" />
+              </svg>
+              <div>
+                <span class="num">04 / DIGITAL HUMAN</span>
+                <h3>AI 数字人与新媒体</h3>
+                <p>数字人形象、口播内容与多媒体内容生产方案。</p>
+              </div>
+              <span class="arrow">↗</span></button
+            ><button class="service" data-service="4">
+              <svg class="icon" viewBox="0 0 120 120">
+                <use href="#i-fde" />
+              </svg>
+              <div>
+                <span class="num">05 / ENTERPRISE AI</span>
+                <h3>企业 AI 转型 · FDE</h3>
+                <p>深入企业场景，从需求梳理、验证到部署，推动 AI 实际落地。</p>
+              </div>
+              <span class="arrow">↗</span></button
+            ><button class="service" data-service="5">
+              <svg class="icon" viewBox="0 0 120 120">
+                <use href="#i-people" />
+              </svg>
+              <div>
+                <span class="num">06 / PARTNERSHIP</span>
+                <h3>品牌合作与创作者生态</h3>
+                <p>品牌宣发、优质博主矩阵、产品测评、资源共享及项目共创。</p>
+              </div>
+              <span class="arrow">↗</span>
+            </button>
+          </div>
+          <div class="service-note">
+            <span>服务方向为 Demo 展示，具体合作范围以双方沟通为准。</span
+            ><button data-join>发起合作意向 ↗</button>
+          </div>
+        </div>
+      </section>
+      <dialog id="service-dialog" aria-labelledby="service-title">
+        <button class="dialog-close" data-close aria-label="关闭">×</button>
+        <div class="eyebrow" id="service-index">Service / 01</div>
+        <h2 id="service-title"></h2>
+        <p id="service-desc"></p>
+        <ul id="service-items"></ul>
+        <div class="dialog-actions">
+          <button class="btn btn-primary" id="service-join">
+            登记合作意向 ↗</button
+          ><button class="btn btn-ghost" data-close>关闭</button>
+        </div>
+      </dialog>
+      <dialog id="join-dialog" aria-labelledby="join-title">
+        <button class="dialog-close" data-close aria-label="关闭">×</button>
+        <div class="eyebrow">Join the cube</div>
+        <h2 id="join-title">我们一起创造。</h2>
+        <p>
+          选择你的合作方向。此表单为 Demo
+          交互，信息仅在当前浏览器保存，不会发送给社群。
+        </p>
+        <form id="join-form">
+          <div class="fields">
+            <label
+              >昵称 / 名称<input
+                name="name"
+                required
+                maxlength="60"
+                placeholder="如何称呼你" /></label
+            ><label
+              >感兴趣的方向<select name="interest" id="interest">
+                <option>加入 AI³ 社群</option>
+                <option>AI Agent 与自动化</option>
+                <option>品牌与视觉设计</option>
+                <option>AIGC 内容与视频</option>
+                <option>AI 数字人与新媒体</option>
+                <option>企业 AI 转型 · FDE</option>
+                <option>品牌合作与创作者生态</option>
+                <option>品牌商业合作</option>
+                <option>其他项目共创</option>
+              </select></label
+            ><label
+              >想说的话（选填）<textarea
+                name="message"
+                maxlength="400"
+                placeholder="简单介绍你的想法或合作需求"
+              ></textarea>
+            </label>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-primary" type="submit">
+              保存 Demo 意向 ↗</button
+            ><button type="button" class="btn btn-ghost" data-close>
+              取消
+            </button>
+          </div>
+          <div class="form-result" id="form-result" role="status"></div>
+        </form>
+      </dialog>
+    </main>
+    <script src="../js/reveal.js"></script>
+    <script src="../js/service-data.js"></script>
+    <script src="../js/dialogs.js"></script>
+  </body>
+</html>

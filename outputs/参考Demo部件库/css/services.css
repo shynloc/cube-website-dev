@@ -1,0 +1,101 @@
+.services {
+  background: linear-gradient(180deg, #081128, #0b1632 65%, #060d24);
+  position: relative;
+  isolation: isolate;
+}
+.services:before {
+  content: "";
+  position: absolute;
+  inset: 0 52% 0 0;
+  background: var(--texture) center center/cover;
+  opacity: 0.1;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, black, transparent);
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.service {
+  min-height: 218px;
+  display: grid;
+  grid-template-columns: 118px 1fr 36px;
+  align-items: center;
+  gap: 24px;
+  padding: 29px;
+  background: #0b1530;
+  position: relative;
+  text-align: left;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.service:hover {
+  background: #152749;
+}
+.service:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at var(--mx, 20%) var(--my, 50%),
+    #b99b6020,
+    transparent 62%
+  );
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none;
+}
+.service:hover:before {
+  opacity: 1;
+}
+.service .icon {
+  width: 110px;
+  height: 110px;
+  color: #e1c79a;
+  transition: transform 0.4s;
+}
+.service:hover .icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+.service .num {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 11px;
+}
+.service h3 {
+  font-size: 21px;
+  font-weight: 550;
+  line-height: 1.35;
+  margin-bottom: 9px;
+}
+.service p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #a9bad3;
+}
+.service .arrow {
+  justify-self: end;
+}
+.service:hover .arrow {
+  transform: rotate(-32deg);
+  background: var(--ivory);
+  color: #131e35;
+  border-color: var(--ivory);
+}
+.service-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px 0 0;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.service-note button {
+  color: var(--gold);
+  white-space: nowrap;
+}

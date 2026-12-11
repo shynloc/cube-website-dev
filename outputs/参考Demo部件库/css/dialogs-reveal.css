@@ -1,0 +1,96 @@
+dialog {
+  width: min(550px, calc(100% - 32px));
+  max-height: 90vh;
+  overflow: auto;
+  color: var(--ivory);
+  background: linear-gradient(150deg, #172951, #09132d 74%);
+  border: 1px solid #d8b77b66;
+  border-radius: 8px;
+  padding: 35px;
+  box-shadow: 0 25px 100px #000a;
+}
+dialog::backdrop {
+  background: #020617bb;
+  backdrop-filter: blur(8px);
+}
+.dialog-close {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  font-size: 25px;
+  color: var(--muted);
+}
+.dialog-close:hover {
+  color: white;
+}
+dialog h2 {
+  font-size: 28px;
+  margin: 18px 0 15px;
+  line-height: 1.35;
+}
+dialog p,
+dialog li {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #bfcee2;
+}
+dialog ul {
+  padding-left: 20px;
+  margin: 18px 0 25px;
+}
+dialog li {
+  margin: 8px 0;
+}
+.fields {
+  display: grid;
+  gap: 14px;
+  margin: 23px 0;
+}
+.fields label {
+  display: grid;
+  gap: 6px;
+  color: #d7e0f1;
+  font-size: 12px;
+}
+.fields input,
+.fields select,
+.fields textarea {
+  background: #050d25;
+  border: 1px solid #c4d2ed35;
+  color: #f7f3e9;
+  border-radius: 4px;
+  padding: 12px;
+  width: 100%;
+  min-height: 45px;
+}
+.fields textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.fields small {
+  font-size: 11px;
+  color: #a7b7d0;
+}
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.form-result {
+  padding: 13px 0;
+  color: var(--gold);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s,
+    transform 0.8s;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

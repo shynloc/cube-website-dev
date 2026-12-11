@@ -1,0 +1,99 @@
+.page[data-page="team"] {background:#111321;color:#faf8ff}
+.folio.team-folio {
+  --accent:#c9b9ed;--team-rule:#e6e0ff52;display:block;position:relative;isolation:isolate;
+  padding:clamp(26px,3.3vw,55px) var(--side) 82px;
+  background:#111321;
+}
+.team-liquid {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.liquid-surface {position:sticky;top:0;height:100dvh;max-height:100%;overflow:hidden;background:#141526}
+.liquid-film {width:100%;height:100%;display:block;object-fit:cover;object-position:54% 40%}
+.liquid-surface::after {content:"";position:absolute;inset:0;background:linear-gradient(104deg,#0d0d1a63,transparent 62%),linear-gradient(0deg,#100f213d,transparent 35%)}
+.roster {max-width:1450px;margin:auto}
+.roster-intro h1 {margin:0;padding-bottom:.28em;border-bottom:1px solid var(--team-rule);font:660 clamp(34px,4.15vw,68px)/1.15 var(--book);letter-spacing:-.055em}
+.roster-and {color:var(--accent);font-weight:440}
+.roster-intro p {margin-top:11px;color:#e2e0ef;font:400 clamp(14px,1.05vw,16px)/1.75 var(--sans);text-wrap:pretty}
+.roster section {margin-top:clamp(22px,2vw,34px)}
+.roster-heading {display:flex;align-items:center;gap:15px;font:630 clamp(21px,1.65vw,29px)/1.3 var(--book)}
+.roster-heading::after {content:"";height:1px;flex:1;background:var(--team-rule)}
+.host-grid,.mentor-grid {list-style:none;padding:0;margin:15px 0 0;display:grid;gap:clamp(12px,1.3vw,22px)}
+.host-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.mentor-grid {grid-template-columns:repeat(5,minmax(0,1fr))}
+.roster-card {position:relative;min-width:0;display:flex;--disc:clamp(52px,4.5vw,77px)}
+.host-grid .roster-card {--disc:clamp(70px,5.9vw,103px)}
+.glass-person {
+  --corner:20px;position:relative;isolation:isolate;width:100%;display:grid;align-items:center;
+  grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;
+  gap:12px clamp(10px,1.1vw,19px);padding:clamp(15px,1.4vw,25px);border-radius:var(--corner);
+  background:linear-gradient(145deg,#f3edff27,#d9dbfa09 55%,#c4b7ee19),#17192950;
+  -webkit-backdrop-filter:saturate(.9) blur(18px);backdrop-filter:saturate(.9) blur(18px);
+  box-shadow:inset 0 0 0 1px #e4ddff45,inset 0 1px 1px #f9f5ff72,inset 0 -1px 1px #a89dc53b,
+    0 4px 9px #05051228,0 14px 26px -12px #05041178;
+  transition:transform .24s ease-out,box-shadow .24s ease-out;
+}
+.glass-person::before,.glass-person::after {content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+.team-media-ready .glass-person::before {background:url("@GRAIN@") repeat 0 0/75px;opacity:.055}
+.glass-person::after {
+  padding:1px;background:linear-gradient(145deg,#fff9,#e6dbff16 38%,#77729530 68%,#d9cefb80);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  backdrop-filter:url(#vp31147-rim);
+}
+.person-foil {
+  position:absolute;inset:1px;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none;
+  opacity:0;transition:opacity .24s ease-out;
+  mask-image:radial-gradient(ellipse 78% 92% at calc(50% + var(--foil-u,0)*47%) calc(50% + var(--foil-v,0)*47%),#000 5%,#000d 42%,transparent 96%);
+}
+.person-foil::before,.person-foil::after {content:"";position:absolute;pointer-events:none}
+/* The broad reflection moves across a fine, stationary foil grain. */
+.person-foil::before {
+  inset:-35%;
+  background:linear-gradient(113deg,transparent 22%,#a39bc21c 35%,#c9c2eb36 42%,#f8f5ff50 49%,#d2d9ee38 55%,#d6afc825 64%,transparent 76%);
+  transform:translate(calc(var(--foil-u,0)*28%),calc(var(--foil-v,0)*28%));
+}
+.person-foil::after {
+  inset:0;background:repeating-linear-gradient(116deg,transparent 0 2.4px,#766a9621 2.4px 3px,#fff4 3px 3.6px,transparent 3.6px 5.2px);
+  opacity:.48;
+}
+.roster-card:is(.is-lit,:has(:focus-visible)) .person-foil {opacity:1}
+.roster-card:not(.is-lit):has(:focus-visible) .person-foil {--foil-u:0;--foil-v:0}
+.roster-card:is(.is-lit,:has(:focus-visible)) {z-index:1}
+.roster-card:is(.is-lit,:has(:focus-visible)) .glass-person {
+  transform:translateY(-4px);
+  box-shadow:inset 0 0 0 1px #f6f0ffd6,inset 0 1px 2px #ffffffe0,0 6px 12px #0910215c,0 18px 29px -10px #07061594;
+}
+.roster-card.is-lit .glass-person {
+  transform:perspective(900px) translateY(-4px) rotateX(calc(var(--foil-v,0)*3.6deg)) rotateY(calc(var(--foil-u,0)*-4.8deg));
+  transition:transform .095s ease-out,box-shadow .24s ease-out;
+}
+.roster-portrait {position:relative;display:block;width:var(--disc);aspect-ratio:1;border-radius:50%;background:#322f3b;overflow:hidden;box-shadow:0 0 0 1.5px #f3edffd1,0 2px 9px #100b245c}
+.roster-portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.roster-caption {font:635 clamp(16px,1.28vw,23px)/1.3 var(--book);letter-spacing:-.035em;overflow-wrap:anywhere}
+.host-grid .roster-caption {font-size:clamp(21px,1.7vw,29px)}
+.roster-caption a:hover {text-decoration:underline;text-underline-offset:4px}
+.roster-caption .name-ending {display:inline-block}
+.glass-person .person-intro {align-self:start;grid-column:1/-1;margin:0;color:#eeeaf6;font:400 clamp(13px,.96vw,15px)/1.72 var(--sans);text-wrap:pretty}
+.roster-x {grid-column:1/-1;display:flex;align-items:center;gap:7px;min-width:0;min-height:33px;padding-top:9px;border-top:1px solid #e3d9fb38;color:#e1d9f3;font:520 12px/1.4 var(--sans);overflow-wrap:anywhere}
+.roster-x b {font:500 16px/1 Georgia,serif;color:#f7f5ff}.roster-x span{margin-left:auto}
+.roster-x:hover {color:white;text-decoration:underline;text-underline-offset:3px}
+.invitation-slot {min-height:94px;display:grid;justify-items:center;align-content:center;gap:6px;border:1px dashed #cfc4e99c;border-radius:16px;color:#ebe6f6;background:#1c1b3399}
+.invitation-slot span {font:300 28px/1 var(--sans)}.invitation-slot small {font:500 12px var(--sans)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass-person{background-color:#28283c}}
+@media(max-width:1100px){.mentor-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:840px){.mentor-grid {grid-template-columns:repeat(3,minmax(0,1fr))}.glass-person{padding:14px;--corner:16px}.host-grid .roster-card{--disc:58px}.host-grid .roster-caption{font-size:18px}}
+@media(max-width:660px){
+  .folio.team-folio{padding:24px var(--side) 100px}.roster-intro h1{font-size:clamp(32px,7.7vw,43px)}
+  .roster-intro p{font-size:13px}.host-grid{grid-template-columns:1fr}
+  .host-grid .glass-person{grid-template-columns:auto minmax(0,1fr);gap:5px 13px}
+  .host-grid .roster-portrait{grid-row:1/3;align-self:start}.host-grid .person-intro{grid-column:2}
+  .host-grid .roster-x{margin-top:4px}.host-grid .roster-caption{font-size:19px}
+  .mentor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .host-grid,.mentor-grid{gap:10px}.mentor-grid .glass-person{align-content:start;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:9px;padding:13px 12px}
+  .mentor-grid .roster-card{--disc:52px}.mentor-grid .roster-caption{font-size:16px}
+  .roster-x{font-size:11px;min-height:34px}.roster-x span{flex:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .glass-person,.person-foil{transition:none!important}
+  .roster-card .glass-person{transform:none!important}
+  .person-foil{--foil-u:0;--foil-v:0}
+}

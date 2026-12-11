@@ -1,0 +1,138 @@
+"""Check both the native reading flow and direct navigation on the eight-page canvas."""
+from pathlib import Path
+import sys
+
+from playwright.sync_api import sync_playwright
+
+
+root = Path(__file__).resolve().parents[1]
+url = sys.argv[1] if len(sys.argv) > 1 else (root/'outputs/六面交互原型/index.html').as_uri()
+order = ['home', 'team', 'events', 'join', 'story', 'services', 'content', 'tech']
+names = ['首页', '团队', '活动', '加入', '故事', '商业', '内容', '技术']
+positions = {'content': (0,-1), 'services': (-1,0), 'home': (0,0), 'tech': (1,0),
+             'team': (0,1), 'events': (0,2), 'join': (0,3), 'story': (0,4)}
+active = '.page:not([inert])'
+errors = []
+
+def ready(page, face):
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(url+'#'+face)
+    page.locator('#arrival').wait_for(state='detached')
+    check(page,face)
+
+def check(page,face):
+    page.wait_for_function("f=>document.querySelector('.page:not([inert])')?.dataset.page===f",arg=face,timeout=3500)
+    assert page.locator('.mini a[aria-current]').get_attribute('href')=='#'+face
+
+def geometry(page):
+    page.wait_for_function("document.querySelector('.cube-toggle').getAttribute('aria-expanded')==='true'")
+    boxes=page.locator('.mini a').evaluate_all("""links=>Object.fromEntries(links.map(a=>{
+      const r=a.getBoundingClientRect();return [a.dataset.target,[r.x,r.y,r.width,r.height]];
+    }))""")
+    assert boxes.keys()==positions.keys()
+    x,y,w,h=boxes['home']
+    width,height=page.viewport_size.values()
+    for face,(dx,dy) in positions.items():
+        left,top,tw,th=boxes[face]
+        assert max(abs(left-x-dx*w),abs(top-y-dy*h))<1, (face,left,top,w,h)
+        assert left>=0 and top>=0 and left+tw<=width+1 and top+th<=height+1, (face,width,height)
+
+def edge(page, direction):
+    page.locator(active).evaluate('(e,d)=>e.scrollTop=d>0?e.scrollHeight:0',direction)
+
+def swipe(page,cdp,x,y,dx,dy):
+    for i in range(11):
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart' if i==0 else 'touchMove',
+                 'touchPoints':[{'x':x+dx*i/10,'y':y+dy*i/10}]})
+        page.wait_for_timeout(19)
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+    p=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
+    ready(p,'home')
+    assert p.locator('.wordmark').inner_text()=='AI立方'
+    assert p.locator('.wordmark .brand-tile').evaluate('e=>getComputedStyle(e).backgroundSize')=='contain'
+    assert p.locator('.main-nav a').evaluate_all("links=>links.map(a=>a.getAttribute('aria-label'))")==names
+    assert p.locator('.sitemap a').all_text_contents()==names
+    assert p.locator('meta[name="application-version"]').get_attribute('content')=='1.1-beta'
+    net=p.locator('.mini')
+    toggle=p.locator('.cube-toggle')
+    hit=toggle.bounding_box()
+    p.mouse.move(hit['x']+hit['width']/2,hit['y']+hit['height']/2)
+    assert not net.evaluate('e=>e.inert')
+    geometry(p)
+    p.mouse.move(150,200)
+    p.wait_for_timeout(300)
+    assert net.evaluate('e=>e.inert')
+    toggle.focus();p.keyboard.press('Enter')
+    assert p.evaluate("document.activeElement.dataset.target==='home'")
+    p.keyboard.press('Escape')
+    assert net.evaluate('e=>e.inert') and toggle.evaluate('e=>e===document.activeElement')
+    p.mouse.move(hit['x']+hit['width']/2,hit['y']+hit['height']/2)
+    net.locator('[href="#tech"]').click()
+    check(p,'tech')
+    assert net.evaluate('e=>e.inert')
+    for case in ('training','research','support'):
+        p.locator(f'.lab-switch label[for="lab-{case}"]').click()
+        assert p.locator('.lab-sheet:visible').get_attribute('data-case')==case
+    for face in order:
+        p.locator(f'.main-nav [href="#{face}"]').click()
+        check(p,face)
+        if face in ('content','tech'):
+            artwork=p.locator(active+' .chapter-art')
+            artwork.evaluate('image=>image.decode()')
+            assert artwork.evaluate('image=>image.naturalWidth>=1000 && image.alt.length>0')
+    assert p.locator('.press-desk article').count()==3
+    assert p.locator('.press-cover a').get_attribute('href').startswith('https://')
+    assert p.locator('#title-services').inner_text()=='商业'
+    assert p.locator('[data-page="services"] .brand-cell').count()==25
+    assert p.locator('[data-page="team"] .roster-portrait img').count()==13
+    assert p.locator('[data-page="story"] .chronicle details').count()>0
+
+    p.locator('.main-nav [href="#home"]').click()
+    p.mouse.move(220,210)
+    for path,direction in [(order,1),(list(reversed(order)),-1)]:
+        for i,face in enumerate(path):
+            check(p,face)
+            panel=p.locator(active)
+            if face=='services' and direction==1:
+                panel.evaluate('e=>e.scrollTop=e.scrollHeight-e.clientHeight-106')
+                p.wait_for_timeout(255);p.mouse.wheel(0,350)
+                p.wait_for_function("()=>{const e=document.querySelector('.page:not([inert])');return e.scrollHeight-e.clientHeight-e.scrollTop<2}")
+                p.mouse.wheel(0,45);p.wait_for_timeout(50)
+                check(p,face)
+            edge(p,direction);p.wait_for_timeout(235)
+            p.mouse.wheel(0,120*direction)
+            check(p,path[min(i+1,len(path)-1)])
+    edge(p,1);p.keyboard.press('ArrowRight');check(p,'team')
+    edge(p,-1);p.keyboard.press('PageUp');check(p,'home')
+
+    phone=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce')
+    ready(phone,'home')
+    cdp=phone.context.new_cdp_session(phone)
+    phone.locator('.cube-toggle').tap()
+    phone.locator('.mini a[href="#events"]').tap()
+    check(phone,'events')
+    swipe(phone,cdp,135,570,0,-205)
+    check(phone,'events')
+    assert phone.locator(active).evaluate('e=>e.scrollTop')>60
+    phone.wait_for_timeout(500);edge(phone,1)
+    swipe(phone,cdp,135,570,0,-205);check(phone,'join')
+    phone.locator('.main-nav a[href="#home"]').tap()
+    edge(phone,1);swipe(phone,cdp,255,490,-155,1);check(phone,'team')
+    edge(phone,-1);swipe(phone,cdp,85,490,155,2);check(phone,'home')
+    phone.evaluate("""()=>{window.hist=[];for(let k of ['pointerdown','pointerup','click','touchend','touchcancel'])document.addEventListener(k,e=>hist.push([k,e.target.className,e.clientX,e.clientY]),true)}""")
+    for width,height in [(320,568),(390,844),(768,1024),(844,390),(1920,1080)]:
+        phone.set_viewport_size({'width':width,'height':height})
+        phone.locator('.cube-toggle').tap()
+        print('width',width,phone.evaluate('''()=>({state:document.querySelector('.cube-nav').className, logs:window.hist.slice(-12), windowWidth:innerWidth, vv:visualViewport.width})'''),flush=True)
+        geometry(phone)
+        phone.locator('.mini [href="#story"]').tap();check(phone,'story')
+        for face in order:
+            phone.locator(f'.main-nav [href="#{face}"]').tap()
+            check(phone,face)
+            assert phone.locator(active).evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(width,face)
+    assert not errors,errors
+    browser.close()
+    print('Verified all eight pages, reading order in both directions, native scrolling, touch swipes, keyboard, direct map links and responsive geometry.')

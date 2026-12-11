@@ -1,0 +1,366 @@
+{
+ "home": {
+  "metrics": {
+   "title": "让技术的人找到\n市场\n，\n让市场的人找到\n技术",
+   "h1font": "53.55px",
+   "main": 1,
+   "headings": [
+    "H1 让技术的人找到市场，\n          让市场的人找到技术"
+   ],
+   "size": [
+    706,
+    811,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "team": {
+  "metrics": {
+   "title": "社群主理人与导师",
+   "h1font": "32px",
+   "main": 1,
+   "headings": [
+    "H1 社群主理人与导师",
+    "H2 主理人",
+    "H3 Martina在进化🧬",
+    "H3 孙可可",
+    "H3 Modengsir AI",
+    "H2 导师",
+    "H3 想风",
+    "H3 杰哥的AI踩坑日记",
+    "H3 Levi 卧云",
+    "H3 左海",
+    "H3 Chris",
+    "H3 司徒K"
+   ],
+   "size": [
+    706,
+    2674,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "events": {
+  "metrics": {
+   "title": "线下活动与在线 Space",
+   "h1font": "36px",
+   "main": 1,
+   "headings": [
+    "H1 线下活动与在线 Space",
+    "H2 Global NEXT 2027",
+    "H2 可可AI线下活动",
+    "H3 一个人，也能带起一个 AI 团队",
+    "H3 AI 可以帮我们做什么",
+    "H3 第三期邀约",
+    "H3 Global NEXT 2027 · AI立方线下亮相",
+    "H2 Space 回放",
+    "H3 冲击万粉，交个朋友",
+    "H3 AI 视频到底怎么做？"
+   ],
+   "size": [
+    706,
+    3014,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [
+    [
+     "@sunkeke_ai",
+     74,
+     1982,
+     94,
+     16
+    ]
+   ],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "join": {
+  "metrics": {
+   "title": "加入 AI立方",
+   "h1font": "36px",
+   "main": 1,
+   "headings": [
+    "H1 加入 AI立方",
+    "H2 入群流程",
+    "H2 会员权益",
+    "H3 全球信息精选",
+    "H3 每周 Space",
+    "H3 上麦与链接资源的机会",
+    "H3 导师答疑与资源对接"
+   ],
+   "size": [
+    706,
+    1696,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "story": {
+  "metrics": {
+   "title": "从「冲击万粉」\n到 AI立方",
+   "h1font": "36px",
+   "main": 1,
+   "headings": [
+    "H1 从「冲击万粉」到 AI立方"
+   ],
+   "size": [
+    706,
+    886,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast",
+    "link-in-text-block"
+   ]
+  }
+ },
+ "services": {
+  "metrics": {
+   "title": "商业",
+   "h1font": "36px",
+   "main": 1,
+   "headings": [
+    "H1 商业",
+    "H2 社群子品牌",
+    "H3 勇哥商单群",
+    "H3 《我用AI》播客",
+    "H3 可可AI线下活动",
+    "H2 勇哥商单群 · 品牌墙",
+    "H3 AI 视频 6",
+    "H3 图像·设计 3",
+    "H3 3D 生成 1",
+    "H3 AI 游戏 2",
+    "H3 模型·算力 5",
+    "H3 前沿模型 2"
+   ],
+   "size": [
+    706,
+    4333,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "content": {
+  "metrics": {
+   "title": "把一个选题\n做成作品",
+   "h1font": "46.4px",
+   "main": 1,
+   "headings": [
+    "H1 把一个选题做成作品",
+    "H2 选题与脚本",
+    "H2 拍摄与制作",
+    "H2 发布与运营"
+   ],
+   "size": [
+    706,
+    1232,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "tech": {
+  "metrics": {
+   "title": "从问题出发，\n把方法跑通。",
+   "h1font": "46.4px",
+   "main": 1,
+   "headings": [
+    "H1 从问题出发，把方法跑通。",
+    "H2 把一次报错缩小到一个步骤。",
+    "H2 用自己的任务练一条工作流。",
+    "H2 让不同模型回答同一道题。"
+   ],
+   "size": [
+    706,
+    1159,
+    390,
+    390
+   ],
+   "nav": [
+    20,
+    57,
+    44,
+    44
+   ],
+   "footer": [
+    0,
+    809,
+    390,
+    35
+   ],
+   "noalt": 0,
+   "small": [],
+   "duplicate": []
+  },
+  "axe": {
+   "violations": [],
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "wechat": {
+  "axe": {
+   "violations": [],
+   "incomplete": []
+  },
+  "dialog": "加入\n关闭 ×\n添加 Martina 的微信\n这是 Martina 的微信，扫码添加后先聊清楚背景与需求。",
+  "returnedFocus": true
+ },
+ "brands": {
+  "axe": {
+   "violations": [],
+   "incomplete": []
+  },
+  "dialog": "商业\n关闭 ×\n勇哥商单群 · 品牌墙\n\n勇哥商单群已合作的品牌共 25 家，分 9 类：AI 视频 6 家、图像·设计 3 家、3D 生成 1 家、AI 游戏 2 家、模型·算力 5 家、前沿模型 2 家、Agent·工具 1 家、硬件·OS 1 家、内容·金融 4 家。\n\n合作类别\n全部 25 家品牌\nAI 视频（6）\n图像·设计（3）\n3D 生成（1）\nAI 游戏（2）\n模型·算力（5）\n前沿模型（2）\nAgent·工具（1）\n硬件·OS（1）\n内容",
+  "returnedFocus": true
+ }
+}

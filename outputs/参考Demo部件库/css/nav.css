@@ -1,0 +1,90 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5, 10, 32, 0.79);
+  border-bottom: 1px solid #e3ebff15;
+  backdrop-filter: blur(22px);
+}
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.brand {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+}
+.brand-mark {
+  font: italic 42px/0.8 var(--serif);
+  letter-spacing: -0.11em;
+}
+.brand-mark sup {
+  font: 600 italic 18px var(--serif);
+  color: #eb3948;
+  position: relative;
+  top: -0.6em;
+  margin-left: 3px;
+  letter-spacing: -0.08em;
+}
+.brand-cn {
+  font-size: 20px;
+  letter-spacing: 0.13em;
+  font-weight: 550;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.nav-links a {
+  color: #c1c8dc;
+  font-size: 13px;
+  white-space: nowrap;
+  position: relative;
+  padding: 24px 0;
+}
+.nav-links a:after {
+  content: "";
+  height: 1px;
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  width: 0;
+  background: var(--gold);
+  transition: 0.3s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ivory);
+}
+.nav-links a.active:after,
+.nav-links a:hover:after {
+  width: 100%;
+}
+.nav .btn {
+  min-height: 40px;
+  padding: 0 17px;
+  gap: 16px;
+  font-size: 12px;
+  background: #a81127;
+  border-color: #f58a7f55;
+  color: white;
+}
+.nav .btn:hover {
+  background: #cd1b32;
+}
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 21px;
+}
+.menu-toggle span {
+  display: block;
+}

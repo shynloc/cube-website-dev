@@ -1,0 +1,29 @@
+{
+ "intro": 7381.0999999940395,
+ "load": 4829.4000000059605,
+ "resources": [
+  [
+   "editorial-74c4b1b482.woff2",
+   2800,
+   4066,
+   25376
+  ],
+  [
+   "lifang-logo-1bb504b3ef.webp",
+   3648,
+   4126,
+   26334
+  ],
+  [
+   "lifang-logo-1bb504b3ef.webp",
+   4891,
+   4891,
+   0
+  ]
+ ],
+ "keys": [
+  "assets/editorial-74c4b1b482.woff2",
+  "assets/lifang-logo-1bb504b3ef.webp"
+ ],
+ "assetBytes": 51110
+}

@@ -1,0 +1,364 @@
+@media (max-width: 1100px) {
+  .shell {
+    width: calc(100% - 72px);
+  }
+  .nav-links {
+    gap: 20px;
+  }
+  .hero-wrap {
+    min-height: 620px;
+  }
+  .hero-visual {
+    height: 500px;
+  }
+  .hero h1 {
+    font-size: clamp(110px, 18vw, 220px);
+  }
+  .section {
+    padding: 95px 0;
+  }
+  .service {
+    grid-template-columns: 95px 1fr 32px;
+    gap: 16px;
+    padding: 23px;
+  }
+  .service .icon {
+    width: 92px;
+    height: 92px;
+  }
+  .service h3 {
+    font-size: 19px;
+  }
+  .team-card {
+    flex-basis: calc((100% - 36px) / 3);
+  }
+  .pillar {
+    padding-right: 25px;
+  }
+  .pillar + .pillar {
+    padding-left: 25px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: calc(100% - 40px);
+  }
+  .nav {
+    height: 64px;
+    gap: 12px;
+  }
+  .brand-mark {
+    font-size: 36px;
+  }
+  .brand-cn {
+    font-size: 17px;
+  }
+  .nav > .btn {
+    margin-left: auto;
+    font-size: 11px;
+    min-height: 36px;
+    padding: 0 11px;
+    gap: 8px;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    display: none;
+    background: #09122bf5;
+    padding: 15px 22px 22px;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    backdrop-filter: blur(20px);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 13px 0;
+  }
+  .nav-links a:after {
+    bottom: 5px;
+  }
+  .hero {
+    min-height: 0;
+  }
+  .hero-wrap {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 55px 0 65px;
+    gap: 10px;
+  }
+  .hero-copy {
+    max-width: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(130px, 34vw, 215px);
+    margin-top: 23px;
+  }
+  .hero-cn {
+    font-size: 35px;
+  }
+  .hero-cn span {
+    font-size: 14px;
+  }
+  .hero-tag {
+    margin-top: 20px;
+    font-size: 20px;
+  }
+  .hero-copy p {
+    font-size: 14px;
+    margin-top: 14px;
+    max-width: 360px;
+  }
+  .hero-actions {
+    margin-top: 25px;
+  }
+  .btn {
+    min-height: 48px;
+    padding: 0 17px;
+    gap: 13px;
+  }
+  .hero-visual {
+    height: 350px;
+    margin: -5px -14px 0;
+    max-width: 560px;
+  }
+  .hero-visual .large-outline {
+    font-size: 260px;
+  }
+  .hero:after {
+    inset: 10% 0 0 0;
+    opacity: 0.6;
+    background-image:
+      linear-gradient(180deg, #070d25 0%, #07122e15 55%, #050a20 100%),
+      var(--texture);
+    background-size: cover;
+    background-position: center 62%;
+    mask-image: none;
+  }
+  .hero-bottom {
+    bottom: 15px;
+  }
+  .hero-bottom .coordinates {
+    display: none;
+  }
+  .hero .hairline {
+    display: none;
+  }
+  .visual-label {
+    right: 9%;
+    bottom: 0;
+    font-size: 9px;
+  }
+  .section {
+    padding: 76px 0;
+  }
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 19px;
+    margin-bottom: 35px;
+  }
+  .section-head h2 {
+    font-size: 37px;
+    margin-top: 14px;
+  }
+  .section-head p {
+    font-size: 14px;
+  }
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+  .pillar,
+  .pillar + .pillar {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 22px 0 26px;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 5px 18px;
+    align-items: center;
+  }
+  .pillar:first-child {
+    border-top: 0;
+  }
+  .pillar-top {
+    grid-row: 1/3;
+    display: block;
+  }
+  .pillar .icon {
+    width: 75px;
+    height: 75px;
+    margin: 3px 0;
+  }
+  .pillar h3 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .pillar .en {
+    font-size: 14px;
+  }
+  .pillar p {
+    grid-column: 2;
+    font-size: 13px;
+  }
+  .pillar .num {
+    font-size: 10px;
+  }
+  .about-bottom {
+    align-items: start;
+    gap: 12px;
+  }
+  .about-bottom p {
+    font-size: 11px;
+  }
+  .about-bottom a {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .team-tools {
+    gap: 12px;
+  }
+  .team-tools p {
+    font-size: 10px;
+  }
+  .team-controls {
+    gap: 8px;
+  }
+  .team-controls button {
+    width: 35px;
+    height: 35px;
+  }
+  .team-controls span {
+    min-width: 40px;
+    font-size: 10px;
+  }
+  .team-card {
+    flex: 0 0 72%;
+    min-height: 0;
+  }
+  .team-card:nth-child(even) {
+    margin-top: 16px;
+  }
+  .team-strip {
+    gap: 13px;
+  }
+  .team-info {
+    padding: 16px;
+  }
+  .team-info h3 {
+    font-size: 20px;
+  }
+  .team-foot {
+    font-size: 10px;
+  }
+  .manifesto {
+    min-height: 300px;
+  }
+  .manifesto:before {
+    background-position: 61% center;
+    background-size: auto 100%;
+  }
+  .manifesto:after {
+    background: linear-gradient(
+      90deg,
+      #85090ae8 0%,
+      #9b0a0aa6 42%,
+      #9d0a0900 80%
+    );
+  }
+  .manifesto h2 {
+    font-size: 46px;
+  }
+  .manifesto p {
+    font-size: 11px;
+  }
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+  .service {
+    min-height: 165px;
+    padding: 19px 15px;
+    gap: 14px;
+    grid-template-columns: 80px 1fr 32px;
+  }
+  .service .icon {
+    width: 78px;
+    height: 78px;
+  }
+  .service h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+  .service p {
+    font-size: 12px;
+  }
+  .service .arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .service-note {
+    font-size: 11px;
+    align-items: flex-start;
+  }
+  .join {
+    padding: 76px 0 56px;
+  }
+  .join .shell {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .join h2 {
+    font-size: clamp(65px, 14vw, 100px);
+  }
+  .join p {
+    font-size: 15px;
+  }
+  .join .btn {
+    justify-self: start;
+  }
+  .join:after {
+    font-size: 250px;
+    right: 0;
+    top: 0;
+  }
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .footer-main > div:first-child {
+    grid-column: 1/-1;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer {
+    padding-top: 33px;
+  }
+  dialog {
+    padding: 26px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

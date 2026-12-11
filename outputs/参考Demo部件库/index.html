@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI³ 参考部件库</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f4ee;
+        color: #1d211f;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      }
+      main {
+        width: min(1220px, 92%);
+        margin: auto;
+        padding: 44px 0;
+      }
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+        border-bottom: 2px solid;
+        padding-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 58px);
+        line-height: 1;
+        margin: 0;
+        letter-spacing: -0.05em;
+      }
+      header p {
+        font-size: 14px;
+        line-height: 1.65;
+        margin: 10px 0 0;
+        color: #50564e;
+      }
+      header a {
+        font-size: 14px;
+        color: inherit;
+        white-space: nowrap;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .sample {
+        display: block;
+        background: #fffefa;
+        color: inherit;
+        text-decoration: none;
+        border: 1px solid #ccc9c0;
+      }
+      .sample:focus-visible,
+      .sample:hover {
+        outline: 2px solid #ad4425;
+        outline-offset: 2px;
+      }
+      .sample img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        display: block;
+        background: #0b1530;
+      }
+      .sample div {
+        padding: 16px 18px 21px;
+      }
+      small {
+        font-size: 12px;
+        color: #8c4027;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.4;
+        margin: 7px 0;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.65;
+        margin: 0;
+        color: #53544f;
+      }
+      @media (max-width: 900px) {
+        section {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        main {
+          padding: 25px 0;
+        }
+        section {
+          grid-template-columns: 1fr;
+        }
+        header {
+          display: block;
+        }
+        header a {
+          display: inline-block;
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>AI³ 参考部件库</h1>
+          <p>打开样例即可操作。服务名称和人物插画沿用参考 Demo 的示意内容。</p>
+        </div>
+        <a href="设计拆解.md">查看设计拆解 ↗</a>
+      </header>
+      <section>
+        <a class="sample" href="samples/01-cube.html"
+          ><img src="previews/01-cube.jpg" alt="" />
+          <div>
+            <small>首页 · 备选主视觉</small>
+            <h2>01　交互线框立方与红绸</h2>
+            <p>拖动转向，松开后观察自转；按 Tab 聚焦立方，再试方向键。</p>
+          </div></a
+        ><a class="sample" href="samples/02-pillars.html"
+          ><img src="previews/02-pillars.jpg" alt="" />
+          <div>
+            <small>产品与服务 · 分类</small>
+            <h2>02　技术、内容、商业三栏</h2>
+            <p>
+              把鼠标移过三个图标，看线刻图形轻微抬起；缩窄窗口，看三栏转为列表。
+            </p>
+          </div></a
+        ><a class="sample" href="samples/03-team.html"
+          ><img src="previews/03-team.jpg" alt="" />
+          <div>
+            <small>团队 · 优先试用</small>
+            <h2>03　半调显影人物卡</h2>
+            <p>移动鼠标扫过头像，或在手机上点按显色；用左右箭头浏览下一组。</p>
+          </div></a
+        ><a class="sample" href="samples/04-services.html"
+          ><img src="previews/04-services.jpg" alt="" />
+          <div>
+            <small>产品与服务 · 优先试用</small>
+            <h2>04　服务卡与详情弹窗</h2>
+            <p>
+              点击一张卡，再点「登记合作意向」，观察表单怎样带入刚选的服务。
+            </p>
+          </div></a
+        ><a class="sample" href="samples/05-manifesto.html"
+          ><img src="previews/05-manifesto.jpg" alt="" />
+          <div>
+            <small>故事 / 活动 · 章节切换</small>
+            <h2>05　红色宣言横幅</h2>
+            <p>看左侧标题与右侧插画的叠放，以及右下角斜条的轻微摆动。</p>
+          </div></a
+        ><a class="sample" href="samples/06-join.html"
+          ><img src="previews/06-join.jpg" alt="" />
+          <div>
+            <small>加入 · 可选交互</small>
+            <h2>06　加入入口与意向表单</h2>
+            <p>点击加入入口，填写一条测试意向后保存，查看本地回执。</p>
+          </div></a
+        >
+      </section>
+    </main>
+  </body>
+</html>

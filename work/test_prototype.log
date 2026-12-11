@@ -1,0 +1,25 @@
+Page scroll 320 568 story 398
+Page scroll 320 568 services 572
+Page scroll 320 568 team 100
+Page scroll 320 568 events 204
+Page scroll 320 568 join 411
+Page scroll 375 667 story 286
+Page scroll 375 667 services 443
+Page scroll 375 667 team 50
+Page scroll 375 667 events 79
+Page scroll 375 667 join 353
+Page scroll 390 844 story 130
+Page scroll 390 844 services 244
+Page scroll 390 844 join 197
+Page scroll 660 900 story 44
+Page scroll 660 900 services 133
+Page scroll 660 900 join 58
+Page scroll 844 390 story 243
+Page scroll 844 390 services 270
+Page scroll 844 390 team 120
+Page scroll 844 390 events 221
+Page scroll 844 390 join 236
+Page scroll 1024 768 story 11
+Page scroll 1024 768 services 49
+Page scroll 1024 768 join 2
+Passed: actual sliding direction, interrupted jumps, 30 route pairs, history, direct links, offline file, touch drag, reduced motion and 8 viewport sizes.

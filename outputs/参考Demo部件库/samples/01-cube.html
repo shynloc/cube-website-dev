@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>交互线框立方与红绸 · AI³ 参考部件</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/nav.css" />
+    <link rel="stylesheet" href="../css/hero.css" />
+    <link rel="stylesheet" href="../css/dialogs-reveal.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <style>
+      .sample-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 4%;
+        font:
+          13px/1.5 system-ui,
+          sans-serif;
+        color: #dce3ee;
+        background: #192134;
+        border-bottom: 1px solid #516074;
+      }
+      .sample-bar a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sample-bar">
+      <a href="../index.html">← 部件目录</a><span>01　交互线框立方与红绸</span>
+    </div>
+    <main>
+      <header>
+        <nav class="nav shell" aria-label="主导航">
+          <a href="#home" class="brand" aria-label="AI 立方首页"
+            ><span class="brand-mark">AI<sup>3</sup></span
+            ><span class="brand-cn">立方</span></a
+          >
+          <div class="nav-links" id="nav-links">
+            <a class="active" href="#home">首页</a
+            ><a href="02-pillars.html">关于立方</a
+            ><a href="03-team.html">团队介绍</a
+            ><a href="04-services.html">产品与服务</a
+            ><a href="06-join.html">联系我们</a>
+          </div>
+          <button class="btn" data-join>加入社群 <span>↗</span></button
+          ><button
+            class="menu-toggle"
+            aria-label="打开导航"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            ☰
+          </button>
+        </nav>
+      </header>
+      <section id="home" class="hero">
+        <div class="hairline"></div>
+        <div class="shell hero-wrap">
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <i class="live"></i> THE AI COLLECTIVE
+              <span style="opacity: 0.5">/</span> EST. 2026
+            </div>
+            <h1 aria-label="AI 立方">AI<sup>3</sup></h1>
+            <div class="hero-cn">立方 <span>AI CUBED.</span></div>
+            <div class="hero-tag">技术 <b>×</b> 内容 <b>×</b> 商业</div>
+            <p>
+              连接 AI
+              创作者、技术人才、企业与商业资源。让不同领域的能力在这里相遇、相乘，成为可以走进真实世界的创造力。
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-join>
+                加入 AI³ <span>↗</span></button
+              ><a class="btn btn-ghost" href="02-pillars.html#about"
+                >了解我们的理念 <span>↓</span></a
+              >
+            </div>
+          </div>
+          <div class="hero-visual">
+            <span class="large-outline" aria-hidden="true">A³</span
+            ><canvas
+              class="cube-canvas"
+              id="cube"
+              aria-label="可以拖动旋转的三维立方体"
+              tabindex="0"
+            ></canvas
+            ><svg class="ribbon" viewBox="0 0 760 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="silk" x1="0" y1="0" x2=".85" y2="1">
+                  <stop stop-color="#3b020e" />
+                  <stop offset=".27" stop-color="#b31b2e" />
+                  <stop offset=".48" stop-color="#e24d46" />
+                  <stop offset=".62" stop-color="#650513" />
+                  <stop offset=".83" stop-color="#ad1727" />
+                  <stop offset="1" stop-color="#36020d" />
+                </linearGradient>
+                <linearGradient id="silk2">
+                  <stop stop-color="#300008" />
+                  <stop offset=".5" stop-color="#dd3941" />
+                  <stop offset="1" stop-color="#580915" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#silk)"
+                d="M0 145C110 225 195 152 304 114S500 58 760 86L760 139C567 83 469 132 333 177S99 246 0 172Z"
+              />
+              <path
+                fill="url(#silk2)"
+                d="M0 145C122 184 191 124 304 100S568 54 760 86C550 73 464 119 304 144S110 225 0 172Z"
+                opacity=".65"
+              />
+              <path
+                fill="none"
+                stroke="#ffb0a1"
+                stroke-opacity=".45"
+                stroke-width="1"
+                d="M0 145C110 225 195 152 304 114S500 58 760 86"
+              />
+              <path
+                fill="none"
+                stroke="#f07870"
+                stroke-opacity=".25"
+                stroke-width="1"
+                d="M0 166C140 230 213 167 340 140S564 82 760 123"
+              />
+            </svg>
+            <div class="visual-label">
+              3 × 3 × 3 — INFINITE POSSIBILITY<span
+                >拖动探索 · INTERACTIVE 3D</span
+              >
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <a href="02-pillars.html#about">SCROLL TO EXPLORE</a
+            ><span class="coordinates"
+              >01 / Technology · Content · Business</span
+            >
+          </div>
+        </div>
+      </section>
+      <dialog id="join-dialog" aria-labelledby="join-title">
+        <button class="dialog-close" data-close aria-label="关闭">×</button>
+        <div class="eyebrow">Join the cube</div>
+        <h2 id="join-title">我们一起创造。</h2>
+        <p>
+          选择你的合作方向。此表单为 Demo
+          交互，信息仅在当前浏览器保存，不会发送给社群。
+        </p>
+        <form id="join-form">
+          <div class="fields">
+            <label
+              >昵称 / 名称<input
+                name="name"
+                required
+                maxlength="60"
+                placeholder="如何称呼你" /></label
+            ><label
+              >感兴趣的方向<select name="interest" id="interest">
+                <option>加入 AI³ 社群</option>
+                <option>AI Agent 与自动化</option>
+                <option>品牌与视觉设计</option>
+                <option>AIGC 内容与视频</option>
+                <option>AI 数字人与新媒体</option>
+                <option>企业 AI 转型 · FDE</option>
+                <option>品牌合作与创作者生态</option>
+                <option>品牌商业合作</option>
+                <option>其他项目共创</option>
+              </select></label
+            ><label
+              >想说的话（选填）<textarea
+                name="message"
+                maxlength="400"
+                placeholder="简单介绍你的想法或合作需求"
+              ></textarea>
+            </label>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-primary" type="submit">
+              保存 Demo 意向 ↗</button
+            ><button type="button" class="btn btn-ghost" data-close>
+              取消
+            </button>
+          </div>
+          <div class="form-result" id="form-result" role="status"></div>
+        </form>
+      </dialog>
+    </main>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/cube.js"></script>
+    <script src="../js/dialogs.js"></script>
+  </body>
+</html>

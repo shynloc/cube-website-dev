@@ -1,0 +1,286 @@
+{
+ "390": {
+  "initial": {
+   "qr": [
+    239,
+    638,
+    110,
+    140
+   ],
+   "cube": [
+    309,
+    718,
+    71,
+    77
+   ],
+   "areaPercent": 16,
+   "hitOverlap": "cube-toggle",
+   "hitCenter": ""
+  },
+  "offset": {
+   "qr": [
+    239,
+    588,
+    110,
+    140
+   ],
+   "cube": [
+    309,
+    718,
+    71,
+    77
+   ],
+   "areaPercent": 3,
+   "hitOverlap": "cube-toggle",
+   "hitCenter": ""
+  },
+  "view": {
+   "qr": [
+    239,
+    340,
+    110,
+    140
+   ],
+   "cube": [
+    309,
+    685,
+    71,
+    77
+   ],
+   "areaPercent": 0,
+   "hitOverlap": null,
+   "hitCenter": ""
+  },
+  "qrAlt": "Martina 在进化的微信二维码卡片",
+  "gapTap": [
+   [
+    270,
+    751,
+    "cube-nav is-open"
+   ],
+   "true"
+  ]
+ },
+ "320": {
+  "initial": {
+   "qr": [
+    177,
+    757,
+    102,
+    130
+   ],
+   "cube": [
+    239,
+    442,
+    71,
+    77
+   ],
+   "areaPercent": 0,
+   "hitOverlap": null,
+   "hitCenter": null
+  },
+  "offset": {
+   "qr": [
+    177,
+    707,
+    102,
+    130
+   ],
+   "cube": [
+    239,
+    442,
+    71,
+    77
+   ],
+   "areaPercent": 0,
+   "hitOverlap": null,
+   "hitCenter": null
+  },
+  "view": {
+   "qr": [
+    177,
+    197,
+    102,
+    130
+   ],
+   "cube": [
+    239,
+    413,
+    71,
+    77
+   ],
+   "areaPercent": 0,
+   "hitOverlap": null,
+   "hitCenter": ""
+  },
+  "qrAlt": "Martina 在进化的微信二维码卡片",
+  "gapTap": [
+   [
+    200,
+    475,
+    "cube-nav is-open"
+   ],
+   "true"
+  ]
+ },
+ "430": {
+  "initial": {
+   "qr": [
+    279,
+    644,
+    110,
+    140
+   ],
+   "cube": [
+    349,
+    806,
+    71,
+    77
+   ],
+   "areaPercent": 0,
+   "hitOverlap": null,
+   "hitCenter": ""
+  },
+  "offset": {
+   "qr": [
+    279,
+    594,
+    110,
+    140
+   ],
+   "cube": [
+    349,
+    806,
+    71,
+    77
+   ],
+   "areaPercent": 0,
+   "hitOverlap": null,
+   "hitCenter": ""
+  },
+  "view": {
+   "qr": [
+    279,
+    383,
+    110,
+    140
+   ],
+   "cube": [
+    349,
+    773,
+    71,
+    77
+   ],
+   "areaPercent": 0,
+   "hitOverlap": null,
+   "hitCenter": ""
+  },
+  "qrAlt": "Martina 在进化的微信二维码卡片",
+  "gapTap": [
+   [
+    310,
+    839,
+    "cube-nav is-open"
+   ],
+   "true"
+  ]
+ },
+ "noJS": {
+  "links": 1,
+  "headings": 0,
+  "noscript": 0,
+  "arrival": true
+ },
+ "tabs": [
+  [
+   "wordmark",
+   "AI立方",
+   "AI立方首页",
+   false
+  ],
+  [
+   "",
+   "首页",
+   "首页",
+   false
+  ],
+  [
+   "",
+   "团队",
+   "团队",
+   false
+  ],
+  [
+   "",
+   "活动",
+   "活动",
+   false
+  ],
+  [
+   "",
+   "加入",
+   "加入",
+   false
+  ],
+  [
+   "",
+   "故事",
+   "故事",
+   false
+  ],
+  [
+   "",
+   "商业",
+   "商业",
+   false
+  ],
+  [
+   "",
+   "内容",
+   "内容",
+   false
+  ],
+  [
+   "",
+   "技术",
+   "技术",
+   false
+  ],
+  [
+   "",
+   "技术",
+   null,
+   true
+  ],
+  [
+   "",
+   "内容",
+   null,
+   true
+  ],
+  [
+   "",
+   "商业",
+   null,
+   true
+  ],
+  [
+   "join-home",
+   "了解加入方式\n↓",
+   null,
+   true
+  ],
+  [
+   "team-home",
+   "认识\n 3 位\n主理人与",
+   null,
+   true
+  ],
+  [
+   "cube-input",
+   "",
+   "可旋转的 AI立方 Logo",
+   true
+  ]
+ ]
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>加入入口与意向表单 · AI³ 参考部件</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/nav.css" />
+    <link rel="stylesheet" href="../css/join-footer.css" />
+    <link rel="stylesheet" href="../css/dialogs-reveal.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <style>
+      .sample-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 4%;
+        font:
+          13px/1.5 system-ui,
+          sans-serif;
+        color: #dce3ee;
+        background: #192134;
+        border-bottom: 1px solid #516074;
+      }
+      .sample-bar a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sample-bar">
+      <a href="../index.html">← 部件目录</a><span>06　加入入口与意向表单</span>
+    </div>
+    <main>
+      <section id="join" class="join">
+        <div class="shell reveal">
+          <div>
+            <div class="eyebrow">04 / The next dimension</div>
+            <h2>Join the Cube.</h2>
+            <p>让更多创作者被看见。<br />让更多好项目走进真实世界。</p>
+          </div>
+          <button class="btn btn-primary" data-join>
+            与我们一起创造 <span>↗</span>
+          </button>
+        </div>
+      </section>
+      <footer class="footer">
+        <div class="shell">
+          <div class="footer-main">
+            <div>
+              <a href="01-cube.html#home" class="brand"
+                ><span class="brand-mark">AI<sup>3</sup></span
+                ><span class="brand-cn">立方</span></a
+              >
+              <p>
+                技术 × 内容 × 商业<br />开放协作的 AI 创作者与商业生态社区。
+              </p>
+            </div>
+            <div class="footer-col">
+              <h3>探索 / EXPLORE</h3>
+              <a href="02-pillars.html#about">关于 AI³</a
+              ><a href="03-team.html#team">团队与共创</a
+              ><a href="04-services.html#services">产品与服务</a>
+            </div>
+            <div class="footer-col">
+              <h3>连接 / CONNECT</h3>
+              <button data-join>加入社群 ↗</button
+              ><button data-join data-interest="品牌商业合作">
+                品牌商业合作 ↗
+              </button>
+              <p>官方联系方式待补充</p>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 AI³ 立方 · COMMUNITY HOMEPAGE DEMO</span
+            ><span
+              >概念原型 / 非正式发布
+              <a href="01-cube.html#home">　返回顶部 ↑</a></span
+            >
+          </div>
+        </div>
+      </footer>
+      <dialog id="join-dialog" aria-labelledby="join-title">
+        <button class="dialog-close" data-close aria-label="关闭">×</button>
+        <div class="eyebrow">Join the cube</div>
+        <h2 id="join-title">我们一起创造。</h2>
+        <p>
+          选择你的合作方向。此表单为 Demo
+          交互，信息仅在当前浏览器保存，不会发送给社群。
+        </p>
+        <form id="join-form">
+          <div class="fields">
+            <label
+              >昵称 / 名称<input
+                name="name"
+                required
+                maxlength="60"
+                placeholder="如何称呼你" /></label
+            ><label
+              >感兴趣的方向<select name="interest" id="interest">
+                <option>加入 AI³ 社群</option>
+                <option>AI Agent 与自动化</option>
+                <option>品牌与视觉设计</option>
+                <option>AIGC 内容与视频</option>
+                <option>AI 数字人与新媒体</option>
+                <option>企业 AI 转型 · FDE</option>
+                <option>品牌合作与创作者生态</option>
+                <option>品牌商业合作</option>
+                <option>其他项目共创</option>
+              </select></label
+            ><label
+              >想说的话（选填）<textarea
+                name="message"
+                maxlength="400"
+                placeholder="简单介绍你的想法或合作需求"
+              ></textarea>
+            </label>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-primary" type="submit">
+              保存 Demo 意向 ↗</button
+            ><button type="button" class="btn btn-ghost" data-close>
+              取消
+            </button>
+          </div>
+          <div class="form-result" id="form-result" role="status"></div>
+        </form>
+      </dialog>
+    </main>
+    <script src="../js/reveal.js"></script>
+    <script src="../js/dialogs.js"></script>
+  </body>
+</html>

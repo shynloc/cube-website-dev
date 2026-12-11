@@ -1,0 +1,70 @@
+.camera::before {left:-100%;top:0;width:300%;height:100%}
+.release-version {font:500 .78rem var(--sans);color:#625e66;white-space:nowrap}
+.camera::after {left:0;top:-100%;width:100%;height:600%}
+.wordmark .brand-tile {width:clamp(36px,3.8vw,52px);height:clamp(36px,3.8vw,52px)}
+.wordmark {gap:7px;white-space:nowrap;letter-spacing:-.055em}
+.folio.content-folio,.folio.tech-folio {
+  --column-gap:clamp(24px,5vw,84px);padding:clamp(28px,4.5dvh,70px) var(--side) clamp(80px,8vh,120px);
+  gap:clamp(26px,4.6vh,60px) var(--column-gap);
+}
+.page[data-page="content"] {
+  --chapter-paper:#f9f2e9;--chapter-accent:#a73e2b;--chapter-ink:#524845;
+  --chapter-rule:#cfc1b6;--chapter-rule-strong:#bcaa99;--chapter-caption:#884638;
+  background:var(--chapter-paper);
+}
+.content-folio {--accent:var(--chapter-accent);grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+.press-head .folio-title,.lab-head .folio-title {font-size:clamp(3rem,5.35vw,6.9rem);line-height:1.04}
+.press-head .folio-intro,.lab-head .folio-intro {max-width:32em}
+.chapter-art {display:block;width:100%;height:auto;max-width:760px;justify-self:end}
+.press-cover {grid-column:1/-1;border-block:1px solid var(--chapter-rule-strong)}
+.press-cover a {display:flex;align-items:center;gap:clamp(14px,2.5vw,42px);padding:14px 0}
+.press-cover img {width:clamp(80px,14vw,185px);height:auto;display:block}
+.press-cover .episode-copy {display:grid;gap:5px;min-width:0}
+.episode-copy>span {color:var(--chapter-caption);font-size:var(--small)}
+.episode-copy strong {font:650 clamp(1.1rem,1.75vw,1.8rem)/1.42 var(--book)}
+.press-cover b {margin-left:auto;padding-right:.25em;color:var(--accent);font-size:1.35em}
+.press-cover a:hover strong {text-decoration:underline;text-underline-offset:4px}
+.press-desk {grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,54px);border-top:2px solid var(--accent);padding-top:clamp(18px,2vw,36px)}
+.press-desk article+article {border-left:1px solid var(--chapter-rule);padding-left:clamp(15px,2vw,32px)}
+.press-desk h2 {font:650 clamp(1.3rem,1.65vw,1.9rem)/1.3 var(--book)}
+.press-desk p {margin-top:9px;color:var(--chapter-ink);font-size:var(--read);line-height:1.7}
+.page[data-page="tech"] {
+  --chapter-paper:#e8edf2;--chapter-accent:#334b77;
+  --lab-surface:#222f46;--lab-ink:#f5f4ef;--lab-copy:#e1e5ed;--lab-muted:#d7e3fb;
+  --lab-edge:#8ea8d7;--lab-shadow:#bdc8d8;--lab-rule:#75859d66;--lab-counter:#9fb9df;
+  --tab-surface:#152136;--tab-active:#d4e0f5;--tab-active-ink:#17253b;--tab-focus:#ffa66b;
+  background:var(--chapter-paper);
+}
+.tech-folio {--accent:var(--chapter-accent);grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.lab-head .edition-link {margin-top:20px}
+.lab-workbench {grid-column:1/-1;min-width:0;margin:0;padding:clamp(16px,2.5vw,40px);background:var(--lab-surface);color:var(--lab-ink);border:0;border-top:4px solid var(--lab-edge);box-shadow:7px 8px 0 var(--lab-shadow)}
+.lab-workbench legend {float:left;width:100%;margin:0 0 .9em;padding:0;color:var(--lab-muted);font:600 clamp(1.1rem,1.45vw,1.5rem)/1.35 var(--book)}
+.lab-body {clear:both;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;gap:clamp(20px,4vw,62px)}
+.lab-switch {display:flex;flex-wrap:wrap;gap:4px;padding:3px;background:var(--tab-surface)}
+.lab-switch input {position:absolute;width:1px;height:1px;opacity:0}
+.lab-switch label {flex:1;padding:10px 4px;text-align:center;color:var(--lab-muted);white-space:nowrap;cursor:pointer;font-size:var(--support)}
+.lab-switch input:checked+label {color:var(--tab-active-ink);background:var(--tab-active)}
+.lab-switch input:focus-visible+label {outline:2px solid var(--tab-focus);outline-offset:-3px}
+.lab-sheet {display:none}
+.lab-workbench:has(#lab-support:checked) [data-case="support"],.lab-workbench:has(#lab-training:checked) [data-case="training"],.lab-workbench:has(#lab-research:checked) [data-case="research"] {display:block}
+.lab-sheet h2 {font:650 clamp(1.4rem,2.15vw,2.5rem)/1.25 var(--book)}
+.lab-sheet p {margin:.65em 0 1.2em;color:var(--lab-copy);font-size:var(--read);line-height:1.67}
+.lab-sheet ol {list-style:none;counter-reset:step;padding:0}
+.lab-sheet li {counter-increment:step;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:.8em;align-items:baseline;border-top:1px solid var(--lab-rule);padding:.85em 0;color:var(--lab-copy);font-size:var(--support);line-height:1.6}
+.lab-sheet li::before {content:counter(step,decimal-leading-zero);color:var(--lab-counter);font:500 .82em var(--mono)}
+.lab-sheet li strong {color:var(--lab-ink)}.lab-sheet li:last-child {padding-bottom:0}
+@media(max-width:800px){
+  .folio.content-folio,.folio.tech-folio {grid-template-columns:minmax(0,1fr);align-content:start}
+  .chapter-art {justify-self:start;max-width:none}
+  .lab-body {grid-template-columns:minmax(0,1fr)}
+  .press-head .folio-title,.lab-head .folio-title {font-size:clamp(2.9rem,8.4vw,4.7rem)}
+  .press-desk {grid-template-columns:minmax(0,1fr)}
+  .press-desk article+article {border:0;border-top:1px solid var(--chapter-rule);padding:16px 0 0}
+}
+@media(max-width:660px){
+  .lab-head .folio-title br,.press-head .folio-title br {display:initial}
+  .lab-head .folio-title em,.press-head .folio-title em {white-space:nowrap}
+  .bar .main-nav {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+  .bar .main-nav a {justify-content:center;padding-inline:0;font-size:clamp(.8rem,3.5vw,1rem)}
+  .lab-sheet li {grid-template-columns:auto minmax(0,1fr);gap:2px .8em}.lab-sheet li span{grid-column:2}
+}

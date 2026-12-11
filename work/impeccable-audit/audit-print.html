@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>AI立方 · Impeccable 审查报告</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#252324;font:11pt/1.58 'Microsoft YaHei',sans-serif}
+section{position:relative;width:210mm;min-height:296.7mm;padding:12mm 15mm 17mm;break-after:page}section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;font:600 9pt/1.45 'Microsoft YaHei',sans-serif;color:#70564c}
+header{padding-bottom:3mm;border-bottom:.5mm solid #362e2a}footer{position:absolute;bottom:7mm;left:15mm;right:15mm;border-top:.25mm solid #cbbdb1;padding-top:2.5mm}
+h1,h2,h3{color:#252324;line-height:1.22}h1,h2{font-family:'Noto Serif SC','SimSun',serif}
+h1{font-size:25pt;margin:5mm 0 2.5mm}h2{font-size:20pt;margin:5mm 0 3mm}h1~h2{font-size:15pt;margin:3mm 0}
+h3{font-size:13.6pt;margin:4mm 0 2mm;color:#873b28}p{margin:2mm 0 3mm}p strong{font-weight:700}
+a{color:#783d2d;text-decoration:underline}code{overflow-wrap:anywhere;font:9.1pt/1.5 Consolas,'Microsoft YaHei',monospace}
+table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.52;margin:3mm 0}td,th{padding:2mm;vertical-align:top;text-align:left;border-bottom:.2mm solid #d1c5bb}
+th{background:#f1e9df;color:#52392d}th:first-child,td:first-child{white-space:nowrap}tr:last-child td{border-bottom:.4mm solid #918278}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}figure{margin:0}figure img{width:100%;display:block;border:.2mm solid #d7cbc1}
+figcaption{font-size:8.5pt;color:#685e54;margin-top:1.5mm}.qr{margin-top:4mm;display:flex;align-items:center;gap:5mm;padding:3mm;background:#f3eee6}
+.qr img{width:31mm}.qr figcaption{max-width:115mm;line-height:1.6}.qr b{font-size:9.7pt;color:#573828}
+</style><section><header>AI立方 <span>网站审查　 /　 1.1 BETA</span></header><h1>AI立方 1.1 beta 网站审查报告</h1>
+<p>2026 年 12 月 8 日 · Impeccable 技术审查 · 开发版本 <code>45cb26b</code> · <a href="https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html">线上预览</a></p>
+<h2>结论与评分</h2>
+<p><strong>优先修首页等待和手机入群。</strong> 首页启动时请求了 56 个素材，包含其他页面的插画、头像和活动照片。一张内容页插画迟到，就能把首页挡在加载动画后面。入群则只提供微信二维码，在同一部手机上浏览、或使用读屏软件时，没有网页内可直接采用的文字联系方式。</p>
+<p><strong>视觉与交互的一致性通过。</strong> 顶部完整 Logo、首页的一大两小立方体、折叠地图和远距离镜头切换，构成了同一套空间语言。内容页的分镜选题会与技术页的白板工作坊也能一眼区分栏目。建议保留这些已经成立的设计。</p>
+<table>
+<thead>
+<tr>
+<th>Impeccable 维度</th>
+<th style="text-align:right">分数</th>
+<th>主要依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无障碍</td>
+<td style="text-align:right">2/4</td>
+<td>加入流程缺少等效文字入口。导航有当前状态，弹窗支持 Escape 和焦点归还。</td>
+</tr>
+<tr>
+<td>性能</td>
+<td style="text-align:right">2/4</td>
+<td>团队视频按需加载，但大量非首页图片进入首页启动链。</td>
+</tr>
+<tr>
+<td>主题与样式维护</td>
+<td style="text-align:right">2/4</td>
+<td>有共享字号和字体变量，新栏目仍散落较多颜色字面值。</td>
+</tr>
+<tr>
+<td>响应式与触控</td>
+<td style="text-align:right">3/4</td>
+<td>八页通过多尺寸布局和合成触摸测试，有局部点击区域相互覆盖。</td>
+</tr>
+<tr>
+<td>实现完整性</td>
+<td style="text-align:right">3/4</td>
+<td>八页路由和品牌表现一致。脚本不可用时，正文和入群入口均不可达。</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align:right"><strong>12/20</strong></td>
+<td><strong>Impeccable 区间为可接受，仍有明确改善项。</strong></td>
+</tr>
+</tbody>
+</table>
+<p>以上为按 Impeccable 五维规则、结合浏览器实测给出的审查分。共确认 <strong>7 项</strong>：P0 阻断 0 项，P1 重要 2 项，P2 改进 4 项，P3 维护 1 项。未改动网页或部署。</p>
+<div class="spread"><figure><img src="desktop-home.jpg"><figcaption>首页 · 立方体与品牌标识</figcaption></figure>
+        <figure><img src="desktop-content.jpg"><figcaption>内容页 · 编辑插画与阅读层级</figcaption></figure></div><footer>Impeccable　·　2026 年 12 月 8 日 <strong>01 / 04</strong></footer></section><section><header>AI立方 <span>网站审查　 /　 1.1 BETA</span></header><h2>优先修复的两项</h2>
+<h3>01 · P1　首页被其他页面的素材拖住</h3>
+<p><strong>复现。</strong> 用全新浏览器上下文首次打开首页，先不滚动。桌面与模拟手机都请求了 56 个不同素材，按发布清单合计 <strong>1,681,398 字节</strong>，还需加载 <strong>199,683 字节</strong>的 HTML。两张栏目插画就占 572,268 字节，首页没有展示它们。这里统计的是文件大小，不含网络协议开销。</p>
+<p><strong>影响。</strong> 以首页加载层移除、页面可交互为准，本轮公网桌面样本为 <strong>7.72 秒</strong>，模拟手机样本为 <strong>6.63 秒</strong>。两次都是单次冷启动，不代表线上访客平均值。在同版发布包的受控复测中，单独扣住内容页插画 3.2 秒，首页仍处于不可交互状态；放行后约 31 毫秒解除。该复测开启了减少动态效果，以排除弹跳时长的影响。</p>
+<p><strong>改法与验收。</strong> 保留落地、弹跳和展开，让放行条件只等待当前目的页的必要资源。其他页的图片在邻页预取或选中后加载。验收时单独延迟内容插画和沙龙照片，首页仍应按自身就绪状态开放；直接打开内容页则应正常显示插画。定位在 <code>before-six-editions.html</code> 第 319、341 行，以及 <code>build_six_editions.py</code> 的页面组装循环。</p>
+<h3>02 · P1　入群核心动作只有扫码一条路径</h3>
+<p><strong>复现。</strong> 打开「加入 → 放大微信二维码」。有清晰的大图、说明和关闭按钮。图片替代文本是「Martina 在进化的微信二维码卡片」，弹窗文字提示扫码，页面里没有可复制账号或等效联系入口。</p>
+<p><strong>影响与验收。</strong> 手机访客需要自行知道如何保存并在微信识别。读屏访客能听到用途，但无法从网页文字获得同等联系能力。由主理人确认可公开的微信号或联系链接，和二维码并列提供；若采用账号，提供复制反馈。用键盘完成获取联系方式，并在同一部手机走通入群第一步。定位在 <code>build_six_editions.py</code> 第 180–189 行。</p>
+<figure class="qr"><img src="qr-evidence.jpg"><figcaption><b>390 × 844 · 加入页右下角浏览器截图</b><br>黑色立方体覆盖二维码卡片的一角。该区域接收的是导航点击；点击图片中心仍可以放大。</figcaption></figure><footer>Impeccable　·　2026 年 12 月 8 日 <strong>02 / 04</strong></footer></section><section><header>AI立方 <span>网站审查　 /　 1.1 BETA</span></header><h2>接下来处理的五项</h2>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>位置与实测</th>
+<th>修改建议与验收条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>03 · P2</strong></td>
+<td><strong>加入页，悬浮立方体遮住二维码卡片。</strong> 390 × 844 首屏，导航热区约 71 × 77 px，与二维码<strong>图片卡片面积</strong>重叠约 16%。交叠点实际命中导航按钮。卡片中心仍可打开，滚动后可避开。</td>
+<td>在窄屏为入群操作预留右侧位置，或在二维码出现时调整悬浮入口的位置。保留立方体，在该尺寸首次进入时，让图片和「放大微信二维码」可见部分均接收正确点击。</td>
+</tr>
+<tr>
+<td><strong>04 · P2</strong></td>
+<td><strong>展开地图，透明留白接走触摸。</strong> 在 320、390、430 px 宽的模拟手机上，点竖向地图左下空格，实际命中整块容器，地图保持展开。空格看起来像下面的网页。</td>
+<td>把点击范围收紧到八个格子，或把空格视为关闭区域。验收八个入口均可直达，点透明留白一次即可收起。定位在 <code>nav-cube.css</code> 第 10 行、<code>site-footer.js</code> 第 86 行。</td>
+</tr>
+<tr>
+<td><strong>05 · P2</strong></td>
+<td><strong>键盘首访导航成本高。</strong> 从首页开始连续按 Tab，先经过品牌链接和八个顶部入口，第 10 次才到正文控件。页面已有 main 地标，键盘用户仍要逐项经过。</td>
+<td>加一个仅在聚焦时显示的「跳到本页内容」，目标指向当前可见面板。验收首次 Tab 后可直接进入正文，切换到技术页后同样有效。</td>
+</tr>
+<tr>
+<td><strong>06 · P2</strong></td>
+<td><strong>脚本未执行时停在加载层。</strong> Chromium 禁用 JavaScript 后直达加入页，加载层可见，可访问性树中有 0 个标题，页面无 noscript 内容。此项针对降级场景。</td>
+<td>先提供静态社群简介、加入方式和重新加载入口，让加载层只在应用启动后接管。关闭 JavaScript 复测，至少能阅读简介并取得联系方式。</td>
+</tr>
+<tr>
+<td><strong>07 · P3</strong></td>
+<td><strong>新栏目配色维护。</strong> <code>vertical-editions.css</code> 中出现 24 处十六进制颜色，涉及 22 个不同值。正文、次要文字、配线和深色工作台的状态色多数在各自选择器定义。</td>
+<td>优先抽取同一栏目反复联动的文字、分隔线与选中态颜色。保留内容页暖红和技术页蓝紫的差异。改动后对比两栏截图，尤其检查技术工作台的默认、选中与焦点状态。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>建议顺序。</strong> 先并行解决首页启动与联系方式，再一起修正移动端导航的遮挡和留白点击，随后补键盘跳转、脚本降级与主题变量。对应 Impeccable 命令为 <code>optimize</code>、<code>harden</code>、<code>adapt</code> 和 <code>colorize</code>。完成后用 <code>polish</code> 复核，并重跑本次审查。</p>
+<div class="spread"><figure><img src="desktop-team.jpg"><figcaption>团队页 · 主理人与导师</figcaption></figure>
+        <figure><img src="desktop-tech.jpg"><figcaption>技术页 · 插画与工作台</figcaption></figure></div><footer>Impeccable　·　2026 年 12 月 8 日 <strong>03 / 04</strong></footer></section><section><header>AI立方 <span>网站审查　 /　 1.1 BETA</span></header><h2>八页覆盖与证据边界</h2>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>已核对的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首页</td>
+<td>品牌标识、杂志式标题、三枚立方体、冷启动和首个键盘操作。</td>
+</tr>
+<tr>
+<td>团队</td>
+<td>3 位主理人、10 位导师、深色玻璃卡、手机纵向阅读和人物详情入口。</td>
+</tr>
+<tr>
+<td>活动</td>
+<td>封面照片、活动与 Space 入口、长页触控滚动，到底后再翻页。</td>
+</tr>
+<tr>
+<td>加入</td>
+<td>入群步骤、会员票券、二维码弹窗、返回焦点和手机热区。</td>
+</tr>
+<tr>
+<td>故事</td>
+<td>社群起源、年表与折叠条目，顶部及立方体导航直达。</td>
+</tr>
+<tr>
+<td>商业</td>
+<td>原服务内容、25 个品牌、分类筛选入口及品牌墙弹窗。</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>选题会插画、三段创作流程、播客入口，桌面并排与手机堆叠。</td>
+</tr>
+<tr>
+<td>技术</td>
+<td>白板工作坊插画、技术支持／培训／研究三个选择及其对应内容。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>工具与样本。</strong> 使用已安装的 Impeccable 技能 4.13.2、引擎 0.1.36，手动运行 context、detect、shot。本项目未启用自动审查钩子。比对公网入口与本地发布清单的 SHA-256。Impeccable 扫描了发布 HTML、八个桌面路由及手机加入路由。另用 Chromium 与 axe-core 在 1440 × 900、390 × 844 下检查八页和两个弹窗，共 20 个状态。交互回归覆盖 320、390、768、844、1440、1920 px 宽度，包括正反滚轮顺序、真实浏览器合成触摸、地图及键盘操作。</p>
+<p><strong>如何处理自动告警。</strong> 静态扫描给出 9 条提示，八个桌面路由合计 23 条，其中 16 条是同一组立方体表情被重复判为闪烁光标；手机加入页还有 5 条提示。静态扫描给首页短语估算出 7.52 px，浏览器中相同短语（标题内的 small 元素）的计算字号为桌面 44.51 px、手机 25.17 px。结合截图，栏目小标题、票券硬阴影、箔面纹理和立方体眨眼均按已确认的设计意图保留。Impeccable 自带截图抓到了加载动画，因此阅读版面取自加载结束后的独立截图。</p>
+<p><strong>可及性与设备边界。</strong> axe-core 在上述 20 个状态中未给出自动违规项；部分对比度返回「需人工核对」，尤其是液态背景上的玻璃卡。移动端采用浏览器模拟及合成触摸。实体 iPhone／Android、VoiceOver／TalkBack、动态背景逐帧对比度和真实微信入群未做端到端验证。性能数字仅供同口径复测。</p>
+<footer>Impeccable　·　2026 年 12 月 8 日 <strong>04 / 04</strong></footer></section></html>

@@ -1,0 +1,105 @@
+:root {
+  --read:clamp(1rem,.91rem + .36vw,1.28rem);
+  --support:clamp(.9rem,.84rem + .24vw,1.07rem);
+  --small:clamp(.8rem,.75rem + .18vw,.98rem);
+  --book:"Lifang Editorial","Noto Serif SC","Songti SC",SimSun,serif;
+}
+html:not(.interactive) :is(.app,#arrival),html.interactive #basic-site {display:none}
+#basic-site {max-width:42rem;margin:auto;padding:clamp(32px,8vh,90px) max(22px,4vw);font-size:1.1rem;line-height:1.7}
+#basic-site h1,#basic-site h2 {font-family:var(--book)}
+#basic-site a,.contact-links a {text-decoration:underline;text-underline-offset:.22em}
+.skip-link {position:fixed;z-index:20;left:var(--side);top:0;transform:translateY(-160%);background:var(--ink);color:var(--paper);padding:.7em 1em}
+.app .skip-link:focus {transform:translateY(4px);z-index:20}
+.contact-links {display:flex;align-items:center;flex-wrap:wrap;gap:0 1.2rem}
+.contact-links a {display:inline-flex;align-items:center;min-height:44px;color:var(--accent,var(--ink));font-weight:600}
+.ticket-stub .contact-links {margin:.35em 0}
+.reader-contents:has(.qr-full) .contact-links {justify-content:center;margin-top:.7em}
+.qr-full a[download] {display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:660px){
+  .member-ticket .ticket-main {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);justify-content:start;column-gap:12px;padding-inline:14px 70px}
+  .member-ticket .qr-mini {grid-area:1/1;width:100%;max-width:110px}
+  .member-ticket .ticket-main>div {grid-area:1/2;min-width:0}
+  .member-ticket .ticket-main strong {font-size:clamp(40px,12.5vw,58px)}
+  .member-ticket .ticket-stub {padding-right:70px}
+  .ticket-stub .contact-links {align-items:flex-start;flex-direction:column}
+}
+.stage,.page {touch-action:pan-y pinch-zoom}
+.page {overflow-y:auto;overflow-x:hidden;scroll-padding-block:1.25rem;user-select:text}
+.page>.folio,.page>.home-poster {height:auto;max-height:none}
+.bar .main-nav a {font-size:var(--support)}
+.home-lead,.topic-note,.folio .folio-intro,.story-passage,.roster-intro p,
+.chapter-body p,.reader-contents p,.reader-lead {font-size:var(--read);line-height:1.76}
+.home-lead strong {font-size:clamp(1.12rem,1rem + .5vw,1.55rem)}
+.home-copy .home-rubric,.folio .folio-kicker {font-size:var(--small)}
+.topic-picks button,.join-home {font-size:clamp(1.08rem,1rem + .45vw,1.55rem)}
+.team-home,.edition-link {font-size:var(--support)}
+.home-actions {row-gap:12px}
+.chronicle details p,.pillar-list details p,.service-index .subbrand-intro,.service-row p,
+.event-bill p,.join-steps p,.ticket-stub p,.glass-person .person-intro {font-size:var(--read);line-height:1.68}
+.chronicle summary strong,.service-row h3,.event-bill h2,.small-head,.join-copy .small-head,.service-index h2 {
+  font-size:clamp(1.22rem,1rem + .78vw,2rem);
+}
+.pillar-list summary strong,.join-steps b,.ticket-main p,.ticket-stub>strong {font-size:clamp(1.04rem,.96rem + .4vw,1.4rem)}
+.chronicle time,.folio .service-row small,.event-date small,.event-photo figcaption,.qr-mini span,
+.ticket-main small,.ticket-stub small,.ticket-header>span,.episode small,.space-entry small,
+.brand-cell figcaption,.person-tags,.reader-meta {font-size:var(--small)}
+.roster-caption {font-size:clamp(1.14rem,1.02rem + .42vw,1.55rem)}
+.host-grid .roster-caption {font-size:clamp(1.33rem,1.12rem + .67vw,1.95rem)}
+.roster-x,.invitation-slot small,.reader-nav,.reader-close,.directory-nav button,.external,.person-handle,
+.invite-note,.qr-full figcaption,.brand-filter {font-size:var(--support)}
+.roster-x {line-height:1.45;min-height:40px}
+.folio.team-folio {padding-bottom:clamp(100px,9vw,150px)}
+.footer-handle {font-size:var(--small)}
+.drawer-brand p,.drawer-body a {font-size:var(--support)}
+.drawer-body h2 {font-size:1.12rem}
+.edition-chapter {
+  --rule:#c9c4b8;--muted:#56524d;--accent:#80533c;
+  padding:clamp(32px,4vw,72px) var(--side);border-top:1px solid var(--rule);
+}
+.edition-chapter:last-child {padding-bottom:clamp(105px,8vw,145px)}
+.edition-chapter>h2,.edition-chapter>.chapter-body {max-width:1360px;margin-inline:auto}
+.edition-chapter>h2 {margin-block:0 .65em;font:650 clamp(1.85rem,1.35rem + 2.1vw,3.8rem)/1.2 var(--book);letter-spacing:-.045em}
+.chapter-body h3 {margin-block:0 .25em;font:630 clamp(1.16rem,1rem + .63vw,1.8rem)/1.35 var(--book)}
+.chapter-body .reader-lead {margin:0 0 1.1em}
+.chapter-body .external {margin-inline-end:1.25em}
+.chapter-body figure {margin:0}
+.edition-chapter[data-chapter="brands"] {background:#eeedf1;--accent:#535877}
+.edition-chapter[data-chapter="brands"] .chapter-body {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(18px,2vw,40px);align-items:start}
+.edition-chapter[data-chapter="brands"] :is(.reader-lead,.brand-filter) {grid-column:1/-1;margin:0}
+.chapter-body .brand-group {margin:0;border-top:1px solid #c0bdc9;padding-top:12px}
+.chapter-body .brand-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,92px),1fr))}
+.chapter-body .brand-cell {min-width:0;border-color:#dad6df;overflow-wrap:anywhere}
+.chapter-body .brand-cell img {height:45px}
+.edition-chapter[data-chapter="space"],.edition-chapter[data-chapter="benefits"] {background:#efe9de}
+.edition-chapter[data-chapter="benefits"] .chapter-body,.edition-chapter[data-chapter="salons"] .chapter-body {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(20px,3vw,60px)
+}
+.edition-chapter[data-chapter="salons"] :is(.reader-lead,.invite-note) {grid-column:1/-1}
+.chapter-body .salon-pictures img {aspect-ratio:4/3}
+.chapter-body .episode:hover h3,.chapter-body .external:hover {text-decoration:underline;text-underline-offset:.16em}
+.chapter-body .benefit {padding:1.25rem 0}
+.chapter-body .benefit p {margin:.5em 0 0}
+@media(max-width:960px) and (min-width:661px){
+  .main-nav .full {display:none}.main-nav .compact {display:inline}
+}
+@media(max-width:840px){.edition-chapter[data-chapter="brands"] .chapter-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){
+  .home-poster {padding:24px var(--side) 42px;row-gap:22px}
+  .home-actions a {min-height:44px}
+  .home-copy .heading-spread {row-gap:12px}
+  .home-copy .home-deck {margin-top:17px;padding-top:13px;gap:15px}
+  .home-column {grid-template-columns:minmax(0,1fr);gap:5px}
+  .topic-note {padding:0;border:0}.topic-picks {gap:12px}
+  .folio-title,.story-folio .folio-title,.service-copy .folio-title {font-size:clamp(2.25rem,9vw,3.8rem)}
+  .roster-intro p {font-size:var(--read)}
+  .mentor-grid .roster-caption {font-size:1.16rem}
+  .join-steps {gap:15px}
+  .edition-chapter[data-chapter="salons"] .chapter-body {grid-template-columns:minmax(0,1fr)}
+  .chapter-body .episode {grid-template-columns:clamp(76px,22vw,140px) minmax(0,1fr)}
+  .footer-handle {font-size:.76rem}
+}
+@media(max-width:480px){
+  .edition-chapter[data-chapter="brands"] .chapter-body,.edition-chapter[data-chapter="benefits"] .chapter-body {grid-template-columns:minmax(0,1fr)}
+  .roster-x {font-size:.86rem}
+  .bar .main-nav a {padding-inline:2px;min-height:44px}
+}

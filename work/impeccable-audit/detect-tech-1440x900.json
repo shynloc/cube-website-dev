@@ -1,0 +1,36 @@
+[
+  {
+    "antipattern": "hard-offset-shadow",
+    "name": "Hard offset shadow",
+    "description": "A visible, unblurred shadow displaced by at least 4px can belong to an intentional neobrutalist direction. Check whether it fits the intended design; this is a review prompt, not evidence of AI authorship or a request to remove it automatically. Waive intentional uses with data-impeccable-ignore=\"hard-offset-shadow\".",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html#tech",
+    "line": 0,
+    "snippet": "box-shadow: rgb(189, 200, 216) 7px 8px 0px 0px: hard offset with no blur; check whether this belongs to the intended visual direction",
+    "advisory": true,
+    "selector": "fieldset.lab-workbench"
+  },
+  {
+    "antipattern": "blinking-cursor",
+    "name": "Decorative blinking cursor",
+    "description": "A blinking text cursor animated into a hero or landing section simulates typing where no input exists. It borrows the dev-tool aesthetic as decoration. Real editable fields draw their own caret; anywhere else, let the composition hold attention without a fake prompt.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html#tech",
+    "line": 0,
+    "snippet": "span.brand-face — 10x16px blinking cursor (animation \"cube-show-letter\") in the first viewport",
+    "selector": "a.tile:nth-of-type(3) > span.brand-face"
+  },
+  {
+    "antipattern": "blinking-cursor",
+    "name": "Decorative blinking cursor",
+    "description": "A blinking text cursor animated into a hero or landing section simulates typing where no input exists. It borrows the dev-tool aesthetic as decoration. Real editable fields draw their own caret; anywhere else, let the composition hold attention without a fake prompt.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html#tech",
+    "line": 0,
+    "snippet": "span.brand-face — 8x17px blinking cursor (animation \"cube-show-letter\") in the first viewport",
+    "selector": "a.tile:nth-of-type(4) > span.brand-face"
+  }
+]

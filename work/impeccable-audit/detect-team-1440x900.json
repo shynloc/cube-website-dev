@@ -1,0 +1,24 @@
+[
+  {
+    "antipattern": "blinking-cursor",
+    "name": "Decorative blinking cursor",
+    "description": "A blinking text cursor animated into a hero or landing section simulates typing where no input exists. It borrows the dev-tool aesthetic as decoration. Real editable fields draw their own caret; anywhere else, let the composition hold attention without a fake prompt.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html#team",
+    "line": 0,
+    "snippet": "span.brand-face — 23x36px blinking cursor (animation \"cube-show-letter\") in the first viewport",
+    "selector": "a.tile:nth-of-type(3) > span.brand-face"
+  },
+  {
+    "antipattern": "blinking-cursor",
+    "name": "Decorative blinking cursor",
+    "description": "A blinking text cursor animated into a hero or landing section simulates typing where no input exists. It borrows the dev-tool aesthetic as decoration. Real editable fields draw their own caret; anywhere else, let the composition hold attention without a fake prompt.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html#team",
+    "line": 0,
+    "snippet": "span.brand-face — 19x38px blinking cursor (animation \"cube-show-letter\") in the first viewport",
+    "selector": "a.tile:nth-of-type(4) > span.brand-face"
+  }
+]
