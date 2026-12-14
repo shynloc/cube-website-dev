@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 from bs4 import BeautifulSoup
-from PIL import Image
+from PIL import Image, ImageChops
 from new_editions import add_editions
 
 work=Path(__file__).resolve().parent
@@ -32,9 +32,35 @@ def external(url,body,cls=''):
 def linklist(node,selector):
     return ''.join(external(a['href'],txt(a),'external') for a in node.select(selector))
 
-def crop_portrait(im):
+# Portrait sources are either screenshots of the old site's cards (a round photo with a
+# pale ring on a white card, a role label below) or plain photos. For cards, find the
+# round photo and crop just inside its ring so the photo fills the page's circle.
+CARD_WHITE=235          # card background is brighter than this in every channel
+RING_INSET=.075         # ring + gap, as a share of the detected radius
+def is_card(im):
     w,h=im.size
-    return im.crop((round(w*.19),round(h*.166),round(w*.82),round(h*.796)))
+    rgb=im.convert('RGB')
+    probes=[(round(w*x),round(h*y)) for x in (.04,.96) for y in (.35,.6)]
+    return all(min(rgb.getpixel(p))>CARD_WHITE for p in probes)
+def darkest_channel(im):
+    r,g,b=im.convert('RGB').split()
+    return ImageChops.darker(ImageChops.darker(r,g),b)
+def crop_portrait(im):
+    if not is_card(im):
+        return im
+    w,h=im.size
+    ink=darkest_channel(im).point(lambda v:255 if v<CARD_WHITE else 0)
+    # The widest row between the card's top band and the role label is the circle's diameter.
+    spans=[]
+    for y in range(round(h*.15),round(h*.75)):
+        box=ink.crop((0,y,w,y+1)).getbbox()
+        if box:spans.append((box[2]-box[0],y,box[0],box[2]))
+    widest=max(span[0] for span in spans)
+    rows=[span for span in spans if span[0]>=widest-1]
+    cy=(rows[0][1]+rows[-1][1])/2
+    cx=sum(span[2]+span[3] for span in rows)/(2*len(rows))
+    half=widest/2*(1-RING_INSET)
+    return im.crop((round(cx-half),round(cy-half),round(cx+half),round(cy+half)))
 
 @lru_cache(None)
 def resource(filename):
