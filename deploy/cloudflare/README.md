@@ -18,6 +18,7 @@ cd deploy/cloudflare && npx wrangler deploy
 - 按 `work/filestation-manifest.json` 拷贝素材到 `dist/assets/`，逐项核对 SHA-256（清单外的孤儿文件不拷）
 - 把 `index.html` 里的文件站地址 `https://dshdisk.acks.com.cn/ailifang/assets/` 换成 `/assets/`
 - 补 SEO 头部：标题、description、canonical、Open Graph / Twitter 卡片、Organization + WebSite 结构化数据
+- 图标由 `make_icons.py` 从新版立方体 logo 生成（需要 Pillow），换 logo 后重新运行
 - 把 `static/` 原样拷入（`_headers`、`404.html`、`robots.txt`、`sitemap.xml`、`llms.txt`、图标、分享图）
 
 **改了社群事实（人数、价格、活动等）时，同步改 `build.py` 里的 `DESC` 和 `static/llms.txt`。**
