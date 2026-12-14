@@ -22,18 +22,20 @@ async def main():
             await page.clock.pause_at('2026-12-08T00:05:00Z')
             await page.goto(url)
             previous=0; frames=[]
-            for ts,label in [(260,'fall'),(495,'touchdown'),(780,'bounce'),(1450,'unfolding'),(1945,'net'),(2300,'portal'),(2550,'entering'),(3100,'ready')]:
+            for ts,label in [(260,'fall'),(495,'touchdown'),(780,'bounce'),(1450,'unfolding'),(2100,'ready')]:
                 await page.clock.run_for(ts-previous);previous=ts
                 file=work/f'intro-{w}-{label}.png'
                 await page.screenshot(path=file)
                 frames.append(file)
                 if label=='bounce':
                     assert await page.locator('#arrival').get_attribute('data-bounces')=='1'
-                if label=='net':
-                    assert await page.locator('#arrival').get_attribute('data-bounces')=='1'
+                if label=='unfolding':
+                    assert await page.locator('#arrival').get_attribute('data-phase')=='unfold'
             assert not await page.locator('#arrival').count()
             assert not await page.locator('.app').evaluate('e=>e.inert')
             assert await page.locator('.main-nav [aria-current]').get_attribute('href')=='#home'
+            assert await page.locator('.page[data-page="home"]').evaluate('e=>e.scrollTop===0')
+            assert await page.locator('.page[data-page="home"] .home-poster h1').is_visible()
             tw=320 if w>700 else 180; th=round(tw*h/w)
             sheet=Image.new('RGB',(4*tw,2*(th+22)),'#dfdfdf')
             draw=ImageDraw.Draw(sheet)

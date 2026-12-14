@@ -11,9 +11,9 @@
 .is-open .drawer {grid-template-rows:1fr;visibility:visible;transition-delay:0s}
 .drawer-clip {min-height:0;overflow:hidden}
 .drawer-body {display:grid;grid-template-columns:minmax(150px,.8fr) minmax(220px,1.1fr) minmax(180px,1fr);gap:clamp(20px,5vw,90px);padding:23px var(--side) 16px;border-bottom:1px solid #d3cecd;max-height:55dvh;overflow:auto;overscroll-behavior:contain}
-.drawer-brand strong {font:650 29px/1.15 "Lifang Editorial",serif;letter-spacing:-.045em}
+.drawer-brand strong {font:650 29px/1.15 var(--sans);letter-spacing:-.045em}
 .drawer-brand p {margin:7px 0 0;color:#625e66;font-size:12px;line-height:1.65}
-.drawer-body h2 {margin:0 0 6px;font:630 15px/1.4 "Lifang Editorial",serif}
+.drawer-body h2 {margin:0 0 6px;font:630 15px/1.4 var(--sans)}
 .sitemap {display:grid;grid-template-columns:1fr 1.3fr;gap:2px 12px}
 .friend-links {display:grid;justify-items:start;gap:2px}
 .drawer-body a {width:fit-content;font-size:12px;color:#524e59;line-height:1.5;padding-block:3px}

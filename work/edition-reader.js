@@ -35,7 +35,7 @@ function reflectMainNavigation(){
   document.title=(standalone?'Space 回放':active.name)+' · AI立方';
   const layout=readTemplates.get(location.hash.split('/')[1]);
   siteBack.parentElement.hidden=standalone || layout?.dataset.owner!==active.id || !layout.hasAttribute('data-page-reading');
-  for(const link of document.querySelectorAll('.main-nav a,.sitemap a')){
+  for(const link of document.querySelectorAll('.main-nav a,.cube-menu a,.drawer a[href^="#"]')){
     if(link.hash===destination)link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
@@ -124,6 +124,7 @@ document.addEventListener('click',e=>{
     reflectMainNavigation();
     panels.get(active.id).scrollTop=0;
   }
+  if(!key && id==='home')panels.get('home').scrollTop=0;
   if(layout?.dataset.owner===id){
     pushSiteHistory(a.hash,{folioReader:true});showReading(key,a);
   }

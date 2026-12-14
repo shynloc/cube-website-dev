@@ -13,7 +13,7 @@
 
 | 用途 | 路径 | 说明 |
 |---|---|---|
-| 离线版（当前 1.1 beta） | `outputs/六面交互原型/index.html` | 约 4.15 MB，图片、视频、字体都以 base64 内嵌，双击即可离线打开。构建脚本的直接产物。 |
+| 离线版（当前 1.1 beta） | `outputs/六面交互原型/index.html` | 图片等素材以 base64 内嵌，双击即可离线打开。构建脚本的直接产物。 |
 | 发布版（当前 1.1 beta） | `work/ailifang/index.html` + `work/ailifang/assets/` | 由离线版打包而来：把内嵌素材拆成带内容哈希的独立文件，并把非 ASCII 字符转义，入口为 208,025 字节。已核对：对离线版重新执行同样的打包步骤，得到的 `index.html` 与此文件逐字节一致。 |
 | 发布清单 | `work/filestation-manifest.json` | 记录发布文件的路径、大小和 SHA-256，共 58 项，全部与 `work/ailifang/` 中的文件一致。 |
 | 线上预览 | https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html | 2026-12-11 下载核对，与 `work/ailifang/index.html` 的 SHA-256 一致。 |
@@ -82,7 +82,7 @@
 | 7 | `content` | 内容 | (0, -1) | 选题讨论插画、三段创作流程、播客入口 |
 | 8 | `tech` | 技术 | (1, 0) | 工作坊插画、「技术工作台」三个选项 |
 
-- 滚动顺序：**首页 → 团队 → 活动 → 加入 → 故事 → 商业 → 内容 → 技术**。
+- 滚动顺序：**社区愿景 → 主理人与导师 → 社群子品牌 → 线下活动 → Space 回放 → 加入社群 → 故事 → 内容 → 技术**。
 - 页面路由：`#home`、`#team`、`#events`、`#join`、`#story`、`#services`、`#content`、`#tech`。
 - 详情阅读窗口（`<dialog class="folio-reader">`）用 `#页面/阅读项` 直达：
   - `#services/brands` 勇哥商单群 · 品牌墙（25 家品牌，9 类）
@@ -94,7 +94,7 @@
   - `#join/wechat` 添加 Martina 的微信
 - 每页内容放在 `<template id="页面id-layout">` 中；阅读窗口内容放在 `<template id="read-阅读项" data-owner="所属页面">` 中。脚本启动时把模板克隆进各页。
 - 标有 `data-chapter` 的阅读模板还会作为章节追加在所属页面下方。
-- 翻页方式：滚轮、方向键 / PageUp / PageDown、触屏滑动、顶部导航、右下角立方体展开图、页脚网站地图。页面较长时，先在页内滚动，到边缘后再翻页。
+- 翻页方式包括滚轮、方向键、PageUp / PageDown、触屏滑动、顶部导航、右下角的立方体快捷导航和页脚网站地图。立方体快捷导航与顶部导航使用相同的六个入口。页面较长时，先在页内滚动，到边缘后再翻页。
 - 开场加载动画仍是**六面**立方体（`#arrival`），脚本注释写明「The logo loader has six physical faces even when the reading canvas grows」。从画布下方的页面（y>1）进入时，加载动画落到首页位置。
 - 关闭 JavaScript 时，页面显示静态降级内容 `#basic-site`，含社群简介、微信名片链接、X 联系链接和保存二维码。
 
@@ -121,14 +121,13 @@ python -X utf8 work/package_filestation.py
 - 拼入的样式：`edition.css`、`people-glass.css`、`site-footer.css`、`reading.css`、`nav-cube.css`、`vertical-editions.css`
 - 页脚 `site-footer.html`
 - 团队页液态背景：`team_liquid.py` 从 `vp31147-source.zip` 取材，用 FFmpeg 生成 `team-liquid.mp4` 和 `team-liquid.webp`（已有且比源更新时直接复用）
-- 标题字体：从 `C:/Windows/Fonts/NotoSerifSC-VF.ttf` 按页面用字做子集
+- 页面文字统一使用系统无衬线字体栈。
 
 `package_filestation.py` 读取离线版，写出 `work/ailifang/index.html`、`work/ailifang/assets/*`，并更新 `work/filestation-manifest.json`。发布文件中的素材地址写死为 `https://dshdisk.acks.com.cn/ailifang/assets/...`。
 
 ### 依赖与平台注意事项
 
-- 依赖：Python 3、beautifulsoup4、Pillow、fontTools、brotli、FFmpeg。浏览器检查另需 Playwright 与 Chrome。
-- **字体路径写死为 Windows 路径** `C:/Windows/Fonts/NotoSerifSC-VF.ttf`。在非 Windows 环境构建时，需要改这一行，或准备同名字体。
+- 依赖：Python 3、beautifulsoup4、Pillow、FFmpeg。浏览器检查另需 Playwright 与 Chrome。
 - **检查脚本写死了 Chrome 路径** `C:\Program Files\Google\Chrome\Application\chrome.exe`，其他系统需要修改。
 - 部分历史脚本引用了仓库外的路径，例如 `D:\AI³立方VI设计\...`、`C:\Users\jintaothom\Downloads\AI3_Community_Demo.html`。
 - `release_project.py` 面向 `D:/AI³立方VI设计/版本管理` 这个本地 git 仓库，用于封存版本，日常构建不需要它。
@@ -141,7 +140,7 @@ python -X utf8 work/package_filestation.py
 
 ### 可复现性
 
-在 Linux 上用另一份 Noto Serif SC 可变字体重新构建，得到的离线版除三处内嵌二进制外与仓库中的一致：字体子集（字体版本不同）、一张 PNG（像素相同，编码不同）、团队背景视频（因文件时间变化被重新生成）。忽略 base64 内容后两者完全相同。
+系统无衬线字体由设备提供。重新构建时，图片编码可能随 Pillow 版本变化。
 
 ## 6. 本地预览
 

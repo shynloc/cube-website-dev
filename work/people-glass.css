@@ -4,14 +4,14 @@
   padding:clamp(30px,4vw,60px) var(--side) 82px
 }
 .roster {max-width:1240px;margin:auto}
-.roster-intro h1 {margin:0;font:660 clamp(30px,3.25vw,54px)/1.15 var(--book);letter-spacing:-.045em}
+.roster-intro h1 {margin:0}
 .roster-intro h1::after {
   content:"";display:block;width:46px;height:3px;margin-block:16px 13px;border-radius:2px;background:var(--accent)
 }
-.roster-and {color:var(--accent);font-weight:440}
-.roster-intro p {max-width:66ch;color:var(--muted);font:400 clamp(.875rem,.81rem + .25vw,1rem)/1.75 var(--sans);text-wrap:pretty}
+.roster-and {color:var(--accent)}
+.roster-intro p {max-width:66ch;color:var(--muted);text-wrap:pretty}
 .roster section {margin-top:clamp(25px,3vw,42px)}
-.roster-heading {display:flex;align-items:center;gap:15px;font:630 clamp(18px,1.45vw,24px)/1.3 var(--book)}
+.roster-heading {display:flex;align-items:center;gap:15px;font:var(--section-heading)}
 .roster-heading::after {content:"";height:1px;flex:1;background:var(--team-rule)}
 .host-grid,.mentor-grid {list-style:none;padding:0;margin:15px 0 0;display:grid;gap:clamp(12px,1.3vw,22px)}
 .host-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -20,7 +20,8 @@
 .host-grid .roster-card {--disc:clamp(58px,5.4vw,86px)}
 .profile-card {
   min-width:0;width:100%;display:grid;align-items:center;
-  grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:minmax(max(var(--disc),var(--size-card) * var(--line-card) * 2),auto) 1fr auto;
   gap:12px clamp(10px,1.1vw,19px);padding:clamp(14px,1.4vw,22px);
   border:1px solid var(--team-rule);border-radius:16px;background:#fffdfa
 }
@@ -30,20 +31,22 @@
   background:#eee4d6;overflow:hidden;box-shadow:0 0 0 1px #d9cbbb
 }
 .roster-portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.roster-caption {font:635 clamp(1rem,.92rem + .25vw,1.25rem)/1.3 var(--book);letter-spacing:-.025em;overflow-wrap:anywhere}
-.host-grid .roster-caption {font-size:clamp(1.15rem,1rem + .45vw,1.5rem)}
+.roster-caption {
+  display:grid;align-content:center;min-block-size:2lh;
+  font:var(--card-heading);letter-spacing:-.015em;overflow-wrap:anywhere
+}
 .roster-caption a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
 .roster-caption .name-ending {display:inline-block}
 .profile-card .person-intro {
-  align-self:start;grid-column:1/-1;color:var(--muted);font:400 clamp(.875rem,.81rem + .25vw,1rem)/1.7 var(--sans);
+  align-self:start;grid-column:1/-1;color:var(--muted);font:400 var(--support)/var(--line-read) var(--sans);
   text-wrap:pretty;overflow-wrap:anywhere
 }
 .roster-x {
   grid-column:1/-1;display:flex;align-items:center;gap:7px;min-width:0;min-height:40px;padding-top:7px;
-  border-top:1px solid var(--team-rule);color:#69584b;font:600 clamp(.8125rem,.78rem + .1vw,.9375rem)/1.45 var(--sans);
+  border-top:1px solid var(--team-rule);color:#69584b;font:600 var(--small)/var(--line-small) var(--sans);
   overflow-wrap:anywhere
 }
-.roster-x b {font:500 16px/1 Georgia,serif;color:var(--ink)}
+.roster-x b {font:500 16px/1 var(--sans);color:var(--ink)}
 .roster-x span {margin-left:auto;color:var(--accent)}
 .roster-x:hover {color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
 .invitation-slot {
@@ -51,22 +54,21 @@
   border:1px dashed #cbb9a4;border-radius:16px;color:var(--muted);background:#f2ebe0
 }
 .invitation-slot span {font:400 25px/1 var(--sans);color:var(--accent)}
-.invitation-slot small {font:500 12px var(--sans)}
+.invitation-slot small {font:500 var(--small)/var(--line-small) var(--sans)}
 @media(max-width:1100px){.mentor-grid {grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:840px){.mentor-grid {grid-template-columns:repeat(3,minmax(0,1fr))}.host-grid .roster-card{--disc:58px}}
 @media(max-width:660px){
   .folio.team-folio {padding:24px var(--side) 100px}
-  .roster-intro h1 {font-size:clamp(27px,6.4vw,38px)}
   .host-grid {grid-template-columns:minmax(0,1fr)}
-  .host-grid .profile-card {gap:5px 13px}
-  .host-grid .roster-portrait {grid-row:1/3;align-self:start}
-  .host-grid .person-intro {grid-column:2}
-  .host-grid .roster-x {margin-top:4px}
+  .host-grid .profile-card {gap:9px 13px}
   .mentor-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){
   .host-grid,.mentor-grid {gap:10px}
   .mentor-grid .profile-card {align-content:start;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:9px;padding:13px 12px}
   .mentor-grid .roster-card {--disc:52px}
+  .mentor-grid .roster-portrait {justify-self:center}
+  .mentor-grid .roster-caption {text-align:center}
+  .mentor-grid .roster-x {min-height:calc(2lh + 8px)}
   .roster-x span {flex:none}
 }

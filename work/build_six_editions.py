@@ -8,8 +8,6 @@ from pathlib import Path
 import re
 from bs4 import BeautifulSoup
 from PIL import Image
-from fontTools import subset
-from fontTools.ttLib import TTFont
 from new_editions import add_editions
 
 work=Path(__file__).resolve().parent
@@ -129,7 +127,9 @@ for n,dest,cover in zip(subs.select('.sub-card'),['services/brands','services/po
       <div class="subbrand-card-link">{txt(n,'.sub-card-foot span')}<span aria-hidden="true">→</span></div></div></a>''')
 spread('services',f'''<section class="service-index">
     <h1 id="title-services" class="folio-title">社群子品牌</h1>
-    <p class="subbrand-intro">{txt(subs,'.sec-head p')}</p><div class="subbrand-grid">{''.join(entries)}</div></section>''')
+    <p class="subbrand-intro">{txt(subs,'.sec-head p')}</p>
+    <div class="subbrand-grid">{''.join(entries)}</div>
+    </section>''')
 
 brands=original.select_one('#page-brands')
 groups=defaultdict(list)
@@ -214,9 +214,11 @@ spread('events',f'''<figure class="event-photo" aria-label="可可 AI 线下沙�
 sessions=[]
 for i,n in enumerate(off.select('.session-card')):
     photos=''.join(img(f'线下沙龙-{2*i+j+1:02d}.jpg',a['alt']) for j,a in enumerate(n.select('img')))
-    metadata=txt(n,'h3').replace('14:00–17:00','')
+    when, place=txt(n,'h3').replace('14:00–17:00','').split('· 深圳 ·',1)
     location,date=salon_captions[i]
-    sessions.append(f'''<article class="salon-entry" data-location="{location}" data-date="{date}"><p class="reader-meta">{metadata}</p><h3>{txt(n,'.session-theme').removeprefix('主题：')}</h3>
+    sessions.append(f'''<article class="salon-entry" data-location="{location}" data-date="{date}">
+    <p class="reader-meta salon-meta"><span>{when.strip()}</span><span>深圳 · {place.strip()}</span></p>
+    <h3>{txt(n,'.session-theme').removeprefix('主题：')}</h3>
     <div class="salon-pictures">{photos}</div><div><p>{txt(n,'.session-desc')}</p>{linklist(n,'.link-btn')}</div></article>''')
 next_event=off.select_one('.offline-next')
 salon_wechat='线下报名-微信.jpg'
@@ -262,11 +264,9 @@ reading('space','events','Space 回放',f'''<p class="reader-lead">{txt(space,'.
 join=original.select_one('#join')
 steps=''.join(f'<li><span>{txt(n,"i").zfill(2)}</span><div><b>{txt(n,"b")}</b><p>{txt(n,"span")}</p></div></li>' for n in join.select('.steps li'))
 qr=img('加入社群-01.jpg',join.img['alt'])
-# The exact HTTPS destination encoded in the community's published QR card.
-wechat='https://u.wechat.com/ECRNyLJcc-_YZsEemIcYBPk?s=2'
 host=next(p for p in people if p['handle']=='@MartinaBuilds')
-contacts=f'''<div class="contact-links">{external(wechat,'用微信打开名片 ↗')}{external(host['url'],'在 X 上联系 Martina ↗')}</div>'''
-phone_hint='若浏览器跳到微信官网，可保存二维码，再到微信「扫一扫」中从相册选择。'
+contacts=f'''<div class="contact-links">{external(host['url'],'在 X 上联系 Martina ↗')}</div>'''
+phone_hint='保存二维码后，可在微信「扫一扫」中从相册选择。'
 save_qr=f'<a download="Martina-微信名片.jpg" href="{resource("加入社群-01.jpg")[0]}">保存微信二维码</a>'
 fallback=f'''<main id="basic-site"><h1>AI立方</h1>
     <p>让技术的人找到市场，让市场的人找到技术。AI立方连接做技术、做内容和懂商业的人。</p>
@@ -280,7 +280,7 @@ spread('join',f'''<div class="join-copy">{kicker('Membership · 加入社群')}<
     <aside class="member-ticket"><div class="ticket-header"><b>AI³ 立方</b><span>MEMBERSHIP</span></div><div class="ticket-main">
     <div><p>早鸟会员</p><strong><sup>¥</sup>199</strong><small>人民币／位 · 限 50 人</small></div>
     <a class="qr-mini" href="#join/wechat">{qr}<span>放大微信二维码 ↗</span></a></div>
-    <div class="ticket-stub"><strong>联系主理人 Martina</strong>{contacts}<p>若未打开名片，可点二维码保存，再在微信中识别。</p><small>{txt(join.select(".join p")[1])}{txt(join,".note")}</small></div></aside>''')
+    <div class="ticket-stub"><strong>联系主理人 Martina</strong>{contacts}<p>点击上方二维码可放大或保存，再在微信中识别。</p><small>{txt(join.select(".join p")[1])}{txt(join,".note")}</small></div></aside>''')
 rights=''.join(f'<article class="benefit"><h3>{txt(n,"h3")}</h3><p>{txt(n,"p")}</p></article>' for n in join.select('.card'))
 reading('benefits','join','会员权益',rights)
 reading('wechat','join','添加 Martina 的微信',f'<figure class="qr-full">{qr}<figcaption>{save_qr}<p>{phone_hint}</p></figcaption></figure>{contacts}')
@@ -325,18 +325,19 @@ html=html[:a]+'''  panel.append(document.querySelector('#'+face.id+'-layout').co
     panel.append(chapter);
   }
 '''+html[b:]
-a=html.index('function fillNet(');b=html.index('for(const face of faces){\n  const topLink',a)
+a=html.index('function anchor(');b=html.index('for(const face of faces){\n  const topLink',a)
 html=html[:a]+'''function fillMini(net){
-  for(const face of [...faces].sort((a,b)=>a.y-b.y || a.x-b.x)){
-    const a=anchor(face,'tile');a.title=face.name;
+  for(const face of faces.filter(face=>face.y<=2)){
+    const tile=document.createElement('span');
+    tile.className='tile';tile.dataset.target=face.id;
     if(face.art){
-      const art=document.createElement('span');art.className='brand-face';art.dataset.art=face.art;art.ariaHidden='true';a.append(art);
+      const art=document.createElement('span');art.className='brand-face';art.dataset.art=face.art;tile.append(art);
     }
     if(face.id==='home'){
-      const eyes=document.createElement('span');eyes.className='cube-eyes';eyes.ariaHidden='true';
-      eyes.innerHTML='<i></i><i></i>';a.append(eyes);
+      const eyes=document.createElement('span');eyes.className='cube-eyes';
+      eyes.innerHTML='<i></i><i></i>';tile.append(eyes);
     }
-    const label=document.createElement('span');label.className='net-label';label.textContent=face.short;a.append(label);net.append(a);
+    net.append(tile);
   }
 }
 for(const face of faces){
@@ -349,8 +350,8 @@ footer=footer.replace('@SPOTIFY@',escape(pod.select_one('.pod-links a')['href'],
 footer=footer.replace('@YOUTUBE@',escape(pod.select_one('.ep-card h4 a')['href'],quote=True))
 html=html[:footer_start]+footer+html[footer_end:]
 html=html.replace("document.querySelector('#current').textContent=active.name;","")
-html=html.replace("  for(const a of document.querySelectorAll('.main-nav a,.mini a')){",
-                  "  for(const a of document.querySelectorAll('.mini a')){")
+old_nav=html.index("  for(const a of document.querySelectorAll('.main-nav a,.mini a')){")
+html=html[:old_nav]+html[html.index('  document.title=',old_nav):]
 html=html.replace("function reflect(focusPanel=false){\n","function reflect(focusPanel=false){\n  reflectMainNavigation();\n")
 html=html.replace("  document.title=active.name+' · AI立方';\n",'')
 html=html.replace('byId.get(location.hash.slice(1))',"""byId.get(location.hash.slice(1).split('/')[0])""")
@@ -365,21 +366,11 @@ html=html[:a]+(work/'reading-tour.js').read_text(encoding='utf-8')+'\n'+html[b:]
 a=html.index('function updateScrollMode()');b=html.index('// Sample the live camera',a)
 html=html[:a]+html[b:]
 html=html.replace('  updateScrollMode();\n','').replace('new ResizeObserver(updateScrollMode).observe(stage);','')
-html=html.replace('function navigate(face,writeHistory=true,from=null)',"function navigate(face,writeHistory=true,from=null,enterAt='top')")
 html=html.replace("history.pushState(null,'','#'+face.id)","pushSiteHistory('#'+face.id)")
 html=html.replace('    active=face;reflect(focused);',"""    const destination=panels.get(face.id);
-    if(writeHistory)destination.scrollTop=enterAt==='bottom'?destination.scrollHeight:0;
+    if(writeHistory)destination.scrollTop=0;
     active=face;reflect(focused);""")
 roster_css=(work/'people-glass.css').read_text(encoding='utf-8')
 html=html.replace('</style>',(work/'edition.css').read_text(encoding='utf-8')+roster_css+(work/'site-footer.css').read_text(encoding='utf-8')+(work/'reading.css').read_text(encoding='utf-8')+(work/'nav-cube.css').read_text(encoding='utf-8')+(work/'vertical-editions.css').read_text(encoding='utf-8')+'\n</style>',1)
-# Expand the already embedded display font for the new mastheads and profile/section titles.
-fragment=BeautifulSoup(''.join(layouts+readers)+vision_content,'html.parser')
-alphabet='让技术的人找到市场，AI立方连接会做、内容懂商业。了解加入方式'
-alphabet+=''.join(t.get_text() for t in fragment.select('h1,h2,h3,h4,summary strong,.host-tile small,.event-date,.reader-section-title,.ticket-main,.ticket-header'))
-alphabet+=''.join(t['data-title'] for t in fragment.select('[data-title]'))+'0123456789¥—–·，。＋×「」《》'
-font=TTFont('C:/Windows/Fonts/NotoSerifSC-VF.ttf',recalcTimestamp=False)
-opt=subset.Options();opt.name_IDs += [0,13,14];opt.layout_features=['kern','palt']
-sub=subset.Subsetter(options=opt);sub.populate(text=alphabet);sub.subset(font);font.flavor='woff2';buffer=BytesIO();font.save(buffer)
-html=re.sub(r'data:font/woff2;base64,[A-Za-z0-9+/=]+','data:font/woff2;base64,'+b64encode(buffer.getvalue()).decode(),html,count=1)
 out.write_bytes(html.encode('utf-8'))
 print('Built',len(layouts)+1,'faces,',len(readers),'readers,',len(people),'profiles;',out.stat().st_size,'bytes.')

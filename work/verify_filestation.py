@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     assert page.evaluate('document.contentType')=='text/html'
     assert page.locator('.cube-bench canvas').count()==3
     page.evaluate('document.fonts.ready')
-    assert page.evaluate("""[...document.fonts].some(f=>f.family.includes('Lifang') && f.status==='loaded')""")
+    assert page.evaluate("document.fonts.size===0")
     cube=page.locator('.cube-input')
     cube.dblclick()
     page.locator('.cube-bench[data-material="glass"]').wait_for()
@@ -49,8 +49,7 @@ with sync_playwright() as pw:
         if link.count():
             link.click()
         else:
-            page.locator('.cube-toggle').press('Enter')
-            page.locator(f'.mini a[href="#{face}"]').press('Enter')
+            page.goto(entry+'#'+face)
         panel=page.locator(f'.page[data-page="{face}"]:not([inert])')
         assert panel.count()==1
         panel.evaluate("async e=>{await Promise.all([...e.querySelectorAll('img')].map(im=>im.decode()))}")
@@ -72,9 +71,11 @@ with sync_playwright() as pw:
         assert page.locator('.footer-credit').inner_text()=='技术 X 内容 X 商业'
         assert page.locator('.page').count()==8
         page.locator('.cube-toggle').press('Enter')
-        page.locator('.mini a[href="#tech"]').press('Enter')
+        page.locator('.cube-menu a[href="#events/space"]').press('Enter')
+        assert page.title()=='Space 回放 · AI立方'
+        page.goto(entry+'#tech')
         page.locator('label[for="lab-research"]').click()
         assert page.locator('.lab-sheet[data-case="research"]').is_visible()
         browser.close()
         print(engine.name,'verified public entry and Chinese encoding',flush=True)
-print('Verified all eight public pages, editorial font, glowing hero, portraits, QR reader and technology switch.',flush=True)
+print('Verified all eight public pages, system fonts, glowing hero, portraits, QR reader and technology switch.',flush=True)

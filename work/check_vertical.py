@@ -9,11 +9,9 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 person_count=len(json.loads((root/'work'/'people.json').read_text(encoding='utf-8')))
 url = sys.argv[1] if len(sys.argv) > 1 else (root/'outputs/六面交互原型/index.html').as_uri()
-order = ['home', 'team', 'events', 'join', 'story', 'services', 'content', 'tech']
+order = ['home', 'team', 'services', 'events', 'events/space', 'join', 'story', 'content', 'tech']
 names = ['首页', '团队', '活动', '加入', '故事', '商业', '内容', '技术']
 nav_labels = ['社区愿景', '主理人与导师', '社群子品牌', '线下活动', 'Space 回放', '加入社群']
-positions = {'content': (0,-1), 'services': (-1,0), 'home': (0,0), 'tech': (1,0),
-             'team': (0,1), 'events': (0,2), 'join': (0,3), 'story': (0,4)}
 active = '.page:not([inert])'
 errors = []
 
@@ -24,19 +22,15 @@ def ready(page, face):
     check(page,face)
 
 def check(page,face):
-    page.wait_for_function("f=>document.querySelector('.page:not([inert])')?.dataset.page===f",arg=face,timeout=3500)
-    assert page.locator('.mini a[aria-current]').get_attribute('href')=='#'+face
+    page.wait_for_function("f=>document.querySelector('.page:not([inert])')?.dataset.page===f",arg=face.split('/')[0],timeout=3500)
+    expected=['#'+face] if '#'+face in ('#home','#team','#events','#events/space','#join','#services') else []
+    assert page.locator('.cube-menu a[aria-current]').evaluate_all('links=>links.map(a=>a.hash)')==expected
 
 def follow_link(page, face, touch=False):
     link=page.locator(f'.main-nav [href="#{face}"]')
     if not link.count():
-        toggle=page.locator('.cube-toggle')
-        if touch:
-            toggle.tap()
-        else:
-            toggle.press('Enter')
-        link=page.locator(f'.mini [href="#{face}"]')
-    if touch:
+        page.goto(url+'#'+face)
+    elif touch:
         link.tap()
     else:
         link.click()
@@ -44,16 +38,14 @@ def follow_link(page, face, touch=False):
 
 def geometry(page):
     page.wait_for_function("document.querySelector('.cube-toggle').getAttribute('aria-expanded')==='true'")
-    boxes=page.locator('.mini a').evaluate_all("""links=>Object.fromEntries(links.map(a=>{
-      const r=a.getBoundingClientRect();return [a.dataset.target,[r.x,r.y,r.width,r.height]];
-    }))""")
-    assert boxes.keys()==positions.keys()
-    x,y,w,h=boxes['home']
+    links=page.locator('.cube-menu a')
+    assert links.all_text_contents()==nav_labels
+    assert links.evaluate_all('links=>links.map(a=>a.hash)')==page.locator('.main-nav a').evaluate_all('links=>links.map(a=>a.hash)')
+    menu=page.locator('.cube-menu').bounding_box()
     width,height=page.viewport_size.values()
-    for face,(dx,dy) in positions.items():
-        left,top,tw,th=boxes[face]
-        assert max(abs(left-x-dx*w),abs(top-y-dy*h))<1, (face,left,top,w,h)
-        assert left>=0 and top>=0 and left+tw<=width+1 and top+th<=height+1, (face,width,height)
+    assert menu['x']>=0 and menu['y']>=0 and menu['x']+menu['width']<=width+1 and menu['y']+menu['height']<=height+1
+    assert links.evaluate_all("links=>links.every((link,i)=>i===0 || link.offsetTop>=links[i-1].offsetTop+44)")
+
 
 def edge(page, direction):
     page.locator(active).evaluate('(e,d)=>e.scrollTop=d>0?e.scrollHeight:0',direction)
@@ -74,23 +66,24 @@ with sync_playwright() as pw:
     assert p.locator('.main-nav a').evaluate_all("links=>links.map(a=>a.getAttribute('aria-label'))")==nav_labels
     assert p.locator('.sitemap a').all_text_contents()==nav_labels+['我们的故事']
     assert p.locator('meta[name="application-version"]').get_attribute('content')=='1.1-beta'
-    net=p.locator('.mini')
+    net=p.locator('.cube-menu')
     toggle=p.locator('.cube-toggle')
     hit=toggle.bounding_box()
     p.mouse.move(hit['x']+hit['width']/2,hit['y']+hit['height']/2)
-    assert not net.evaluate('e=>e.inert')
+    assert not net.evaluate('e=>e.hidden')
     geometry(p)
     p.mouse.move(150,200)
     p.wait_for_timeout(300)
-    assert net.evaluate('e=>e.inert')
+    assert net.evaluate('e=>e.hidden')
     toggle.focus();p.keyboard.press('Enter')
-    assert p.evaluate("document.activeElement.dataset.target==='home'")
+    assert p.evaluate("document.activeElement.hash==='#home'")
     p.keyboard.press('Escape')
-    assert net.evaluate('e=>e.inert') and toggle.evaluate('e=>e===document.activeElement')
+    assert net.evaluate('e=>e.hidden') and toggle.evaluate('e=>e===document.activeElement')
     p.mouse.move(hit['x']+hit['width']/2,hit['y']+hit['height']/2)
-    net.locator('[href="#tech"]').click()
-    check(p,'tech')
-    assert net.evaluate('e=>e.inert')
+    net.locator('[href="#services"]').click()
+    check(p,'services')
+    assert net.evaluate('e=>e.hidden')
+    follow_link(p,'tech');check(p,'tech')
     for case in ('training','research','support'):
         p.locator(f'.lab-switch label[for="lab-{case}"]').click()
         assert p.locator('.lab-sheet:visible').get_attribute('data-case')==case
@@ -130,11 +123,13 @@ with sync_playwright() as pw:
     ready(phone,'home')
     cdp=phone.context.new_cdp_session(phone)
     phone.locator('.cube-toggle').tap()
-    phone.locator('.mini a[href="#events"]').tap()
+    phone.locator('.cube-menu a[href="#events"]').tap()
     check(phone,'events')
     swipe(phone,cdp,135,570,0,-205)
     check(phone,'events')
     assert phone.locator(active).evaluate('e=>e.scrollTop')>60
+    phone.wait_for_timeout(500);edge(phone,1)
+    swipe(phone,cdp,135,570,0,-205);check(phone,'events/space')
     phone.wait_for_timeout(500);edge(phone,1)
     swipe(phone,cdp,135,570,0,-205);check(phone,'join')
     phone.locator('.main-nav a[href="#home"]').tap()
@@ -146,7 +141,9 @@ with sync_playwright() as pw:
         ready(phone,'home')
         phone.locator('.cube-toggle').tap()
         geometry(phone)
-        phone.locator('.mini [href="#story"]').tap();check(phone,'story')
+        phone.locator('.cube-menu [href="#events/space"]').tap()
+        assert phone.locator(active).get_by_role('heading',name='Space 回放').is_visible()
+        follow_link(phone,'story',touch=True);check(phone,'story')
         for face in order:
             follow_link(phone,face,touch=True)
             check(phone,face)

@@ -1,4 +1,4 @@
-// Coordinates describe the unfolded canvas. Array order is the reading tour.
+// Coordinates describe the unfolded canvas, independently of the reading order.
 const faces = [
   {id:'home',     x: 0,y: 0,name:'首页',short:'首页',art:'home'},
   {id:'team',     x: 0,y: 1,name:'团队',short:'团队'},
@@ -10,7 +10,11 @@ const faces = [
   {id:'tech',     x: 1,y: 0,name:'技术',short:'技术',art:'team'}
 ];
 const byId = new Map(faces.map(face=>[face.id,face]));
-const wheelOrder=faces;
+const primaryRoutes=[...document.querySelectorAll('.main-nav a')].map(link=>link.hash);
+const wheelOrder=[
+  ...primaryRoutes,
+  ...faces.map(face=>'#'+face.id).filter(hash=>!primaryRoutes.includes(hash))
+].map(hash=>({hash,face:byId.get(hash.slice(1).split('/')[0])}));
 
 function loadPageMedia(root){
   const scope=root.hasAttribute('data-standalone-reading')?root.querySelector('[data-standalone-page]'):root;

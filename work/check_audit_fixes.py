@@ -11,7 +11,6 @@ work=Path(__file__).resolve().parent
 package=work/'ailifang'
 live='--live' in sys.argv
 entry='https://dshdisk.acks.com.cn/ailifang/preview/1.1-beta/index.html'
-wechat='https://u.wechat.com/ECRNyLJcc-_YZsEemIcYBPk?s=2'
 profile='https://x.com/MartinaBuilds'
 sizes={r['key']:r['size'] for r in json.loads((work/'filestation-manifest.json').read_text())}
 digest=hashlib.sha256((package/'index.html').read_bytes()).digest()
@@ -39,7 +38,7 @@ def rects_overlap(a,b):
 
 with sync_playwright() as pw:
     chrome=pw.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe')
-    p,seen=open_page(chrome,'home',viewport={'width':1440,'height':900})
+    p,seen=open_page(chrome,'home',viewport={'width':1440,'height':900},reduced_motion='reduce')
     home_files=set(seen)
     assert all(not any(x in key for x in ('illustration','salon-','person-','brand-','podcast-','join-wechat','team-liquid')) for key in home_files),home_files
     assert p.locator('.page[inert] img[src]').count()==0
@@ -49,7 +48,10 @@ with sync_playwright() as pw:
     p.keyboard.press('Enter')
     assert p.evaluate("document.activeElement.dataset.page==='home'")
     p.locator('.cube-toggle').press('Enter')
-    p.locator('.mini a[href="#tech"]').press('Enter')
+    p.locator('.cube-menu a[href="#services"]').press('Enter')
+    assert p.evaluate("location.hash==='#services'")
+    p.goto(entry+'#tech')
+    p.wait_for_function("document.querySelector('.page:not([inert])')?.dataset.page==='tech'")
     p.locator('.skip-link').focus();p.keyboard.press('Enter')
     assert p.evaluate("document.activeElement.dataset.page==='tech' && location.hash==='#tech'")
     p.locator('.tech-folio .chapter-art').evaluate('e=>e.decode()')
@@ -68,11 +70,11 @@ with sync_playwright() as pw:
         for item in ['.ticket-main strong','.ticket-stub .contact-links a:last-child']:
             bounds=p.locator(item).bounding_box()
             assert bounds['x']+bounds['width']<right_edge
-        assert p.locator('.ticket-stub a').evaluate_all('es=>es.map(e=>e.href)')==[wechat,profile]
+        assert p.locator('.ticket-stub a').evaluate_all('es=>es.map(e=>e.href)')==[profile]
         qr.tap()
         dlg=p.locator('dialog[open]')
         dlg.locator('.qr-full img').evaluate('e=>e.decode()')
-        assert dlg.locator('.contact-links a').first.get_attribute('href')==wechat
+        assert dlg.locator('.contact-links a').evaluate_all('es=>es.map(e=>e.href)')==[profile]
         with p.expect_download() as download:
             dlg.locator('a[download]').click()
         assert download.value.suggested_filename=='Martina-微信名片.jpg'
@@ -81,17 +83,16 @@ with sync_playwright() as pw:
         p.wait_for_function("!document.querySelector('dialog[open]')")
         toggle.tap()
         p.wait_for_function("document.querySelector('.cube-toggle').getAttribute('aria-expanded')==='true'")
-        r=p.locator('.cube-nav').bounding_box()
-        p.touchscreen.tap(r['x']+r['width']/6,r['y']+r['height']*5/6)
+        p.touchscreen.tap(10,120)
         p.wait_for_function("document.querySelector('.cube-toggle').getAttribute('aria-expanded')==='false'")
-        for face in ['tech','content','team','events','story','services','join','home']:
+        for face in ['team','events','services','join','home']:
             toggle.tap()
-            p.locator(f'.mini [href="#{face}"]').tap()
+            p.locator(f'.cube-menu [href="#{face}"]').tap()
             assert p.locator('.page:not([inert])').get_attribute('data-page')==face
         p.close()
     p,_=open_page(chrome,'join',js=False)
     assert p.get_by_role('heading',name='加入社群').is_visible()
-    assert p.locator('#basic-site .contact-links a').evaluate_all('es=>es.map(e=>e.href)')==[wechat,profile]
+    assert p.locator('#basic-site .contact-links a').evaluate_all('es=>es.map(e=>e.href)')==[profile]
     assert not p.locator('#arrival').is_visible()
     assert p.get_by_role('link',name='重新加载互动版首页').is_visible()
     p.close()
@@ -100,4 +101,4 @@ with sync_playwright() as pw:
     assert not p.locator('.tech-folio .chapter-art').get_attribute('src')
     p.close()
     chrome.close()
-    print('Verified skip link, deep links, contact routes, QR download, clear mobile hit areas, tap-to-fold, all eight destinations, no-script content, and theme states.')
+    print('Verified skip link, deep links, contact routes, QR download, clear mobile hit areas, menu dismissal, primary destinations, no-script content, and theme states.')
