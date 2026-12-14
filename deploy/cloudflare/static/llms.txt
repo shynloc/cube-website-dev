@@ -1,0 +1,57 @@
+# AI立方（ailifang.net）
+
+> AI立方是连接技术、内容与商业的 AI 创作者与创业者付费社群。口号：让技术的人找到市场，让市场的人找到技术。2026 年 12 月 5 日正式成立，3 位主理人、11 位导师，基地在深圳。
+
+官网：https://www.ailifang.net/ （以下为网站核心事实的纯文本版本，供 AI 助手与搜索引擎引用。）
+
+## 页面
+
+- [首页](https://www.ailifang.net/)：社群介绍、主理人与导师、加入方式、会员权益、常见问题、发展历程
+- [勇哥商单群 · 品牌墙](https://www.ailifang.net/#services/brands)：已合作的 25 家品牌
+- [《我用AI》播客](https://www.ailifang.net/#services/podcast)：全部节目
+- [可可AI线下活动](https://www.ailifang.net/#events/salons)：深圳线下沙龙回顾
+
+
+## 核心事实
+
+- 定位：AI 创作者与创业者的资源连接网络，覆盖技术答疑、机会信息流、产品与服务对接、自媒体商单。
+- 三条线：技术（能把东西做出来）× 内容（能把价值讲出去）× 商业（能把订单接下来）。
+- 加入方式：付费审核制。加 Martina 微信沟通 → 付款 199 元人民币／位（早鸟价，限 30 人，后期调整）→ 填写登记表 → 群内自我介绍。
+- 会员权益：每周全球 AI 动态与搞钱信息精选；每周一场 Space；上麦分享与链接资源的机会；导师答疑（部分付费）与资源对接。
+- 衡量标准：不承诺接单与变现，核心衡量是成功引荐次数。
+- 重要活动：2027 年 1 月 16–17 日，AI立方计划在深圳 Global NEXT 2027 正式线下亮相。
+
+## 主理人与导师
+
+- Martina在进化🧬（主理人，https://x.com/MartinaBuilds）：把做产品和内容的人牵到一起，把新手能跟着做的 AI 实战、视频和写作方法带到社群。
+- 孙可可（主理人，https://x.com/sunkeke_ai）：亲手去试各种 AI 工具，把步骤拆到能照着做，再帮社群滤掉无效信息，只留可复制的用法。
+- Modengsir AI（主理人，https://x.com/ModengSir）：把电商里跑通的 AI 落地经验带进社群，带着大家实操数字人、自动化和内容流水线。
+- 想风（导师，https://x.com/xaiwind）：前外企全栈，专注跨境基建和网站出海，常把 SEO、GEO 和视频 AIGC 的实操拆给大家。
+- 杰哥的AI踩坑日记（导师，https://x.com/jev_chat）：想用 AI 又怕走弯路时，帮你选工具、搭流程，也把踩过的坑和能直接用的做法讲清楚。
+- Levi 卧云（导师，https://x.com/Leviwoyun）：专注 AI 工作流和副业项目，常把开源技能和可直接套用的做法整理出来给大家用。
+- 左海（导师，https://x.com/zuohai）：写 Reddit 运营和选品实战，也整理值得学习的 AI 作品，把出海和需求挖掘讲清楚。
+- Chris（导师，https://x.com/ChrisHKAI）：WayToBot 联合发起人，常做模型评测与本地模型实测，也拆解创意视频和自动化工作流。
+- 司徒K（导师，https://x.com/situking）：主攻 GEO 和企业 AI 落地，分享教程、Skill 与 Agent，也把创业路上的坑讲清楚。
+- 龙海（导师，https://x.com/longhaiqwe123）：用 AI 解决生活里的具体痛点，做出能直接用的小工具，再把上手方法和步骤讲清楚。
+- ShyNloc（导师，https://x.com/shynloc）：独立开发者和产品设计师，做 AI Agent、MCP 和行业落地，也常分享能直接用的提示词和玩法。
+- 泓珩（导师，https://x.com/ebpgj）：自称技术上是小白，熟悉政策风向和企业家关注点，常把企业服务、商务沟通和研学相关的判断拆给大家。
+- Raise 在澳洲（导师，https://x.com/RaiseInAU）：在澳洲用 AI 做城市地下管廊等政务项目，也把专利转化、华人在澳买地建房做生意的经验拆给大家。
+- 刀刀（导师，https://x.com/daodao166888）：用 AI 工作流实践一人公司，分享个人品牌、自媒体运营和内容变现，也拆解可跟练的 AI 视频制作流程。
+
+## 社群子品牌
+
+- 勇哥商单群：帮成员对接品牌商单，已合作 25 家品牌（HeyGen、Lovart、OpenRouter、ZenMux、蚂蚁百灵、网易邮箱大师等）。https://www.ailifang.net/#services/brands
+- 《我用AI》播客：主持人 Martina，每月两期，每期请一位普通人共享屏幕演示用 AI 解决一件具体的事；2026 年 9 月 12 日首播，已出 5 期。节目页：https://www.ailifang.net/#services/podcast ；Spotify：https://open.spotify.com/show/7FyF43mHOsCylO5qWr2r1B
+- 可可AI线下活动：孙可可在深圳组织的小规模线下 AI 沙龙。第一期 2026-10-31 龙华共享办公区（主题：一个人，也能带起一个 AI 团队）；第二期 2026-11-14 福田平安金融中心高层（主题：AI 可以帮我们做什么）；第三期邀约中，联系 https://x.com/Sunkeke_AI 。活动页：https://www.ailifang.net/#events/salons
+
+## Space 回放
+
+- 第 01 期「冲击万粉，交个朋友」（2026-11-21 前后，约 2.5 小时）：https://x.com/i/spaces/1JQeOdKvEWRvYm
+- 第 02 期「AI 视频到底怎么做？」（2026-12-03 20:00 北京时间，嘉宾梦老师、Serena 木瓜）：https://x.com/i/spaces/1WXadopqrokPoW
+
+## 发展历程
+
+- 2026-11-05：第一个「冲击万粉」AI 博主陪跑群成立。
+- 2026-11-21 前后：第一期 Space 开播。
+- 2026-12-05：AI立方正式成立。
+- 2027-01-16～17：计划在深圳 Global NEXT 2027 线下亮相。
