@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 work=Path(__file__).resolve().parent
 base='https://dshdisk.acks.com.cn/ailifang/'
 entry=base+'preview/1.1-beta/index.html'
+person_count=len(json.loads((work/'people.json').read_text(encoding='utf-8')))
 files=json.loads((work/'filestation-manifest.json').read_text())
 
 def verify(file):
@@ -44,15 +45,17 @@ with sync_playwright() as pw:
     cube.dblclick()
     page.locator('.cube-bench[data-material="glass"]').wait_for()
     for face in ['team','events','join','story','services','content','tech']:
-        page.locator(f'.main-nav a[href="#{face}"]').click()
+        link=page.locator(f'.main-nav a[href="#{face}"]')
+        if link.count():
+            link.click()
+        else:
+            page.locator('.cube-toggle').press('Enter')
+            page.locator(f'.mini a[href="#{face}"]').press('Enter')
         panel=page.locator(f'.page[data-page="{face}"]:not([inert])')
         assert panel.count()==1
         panel.evaluate("async e=>{await Promise.all([...e.querySelectorAll('img')].map(im=>im.decode()))}")
         if face=='team':
-            assert panel.locator('.roster-portrait img').count()==13
-            page.emulate_media(reduced_motion='no-preference')
-            page.wait_for_function("document.querySelector('.liquid-film').currentTime>.25",timeout=30000)
-            page.emulate_media(reduced_motion='reduce')
+            assert panel.locator('.roster-portrait img').count()==person_count
         if face=='join':
             panel.locator('.qr-mini').click()
             page.locator('.folio-reader[open] .qr-full img').evaluate('im=>im.decode()')
@@ -68,9 +71,10 @@ with sync_playwright() as pw:
         assert page.title()=='首页 · AI立方',(engine.name,page.title())
         assert page.locator('.footer-credit').inner_text()=='技术 X 内容 X 商业'
         assert page.locator('.page').count()==8
-        page.locator('.main-nav a[href="#tech"]').click()
+        page.locator('.cube-toggle').press('Enter')
+        page.locator('.mini a[href="#tech"]').press('Enter')
         page.locator('label[for="lab-research"]').click()
         assert page.locator('.lab-sheet[data-case="research"]').is_visible()
         browser.close()
         print(engine.name,'verified public entry and Chinese encoding',flush=True)
-print('Verified all eight public pages, editorial font, glowing hero, portraits, video, QR reader and technology switch.',flush=True)
+print('Verified all eight public pages, editorial font, glowing hero, portraits, QR reader and technology switch.',flush=True)

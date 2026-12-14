@@ -1,5 +1,6 @@
-.app {--strip:32px;grid-template-rows:auto minmax(0,1fr) calc(var(--strip) + env(safe-area-inset-bottom))}
-.bottom-dock {position:relative;align-self:end;z-index:5;min-width:0}
+.app {--strip:32px;grid-template-rows:auto auto minmax(0,1fr) calc(var(--strip) + env(safe-area-inset-bottom))}
+.app>.stage {grid-row:3}
+.bottom-dock {grid-row:4;position:relative;align-self:end;z-index:5;min-width:0}
 .site-footer {display:flex;flex-direction:column;color:#302d33;background:#f8f6f3;border-top:1px solid #c9c4c1;font-family:var(--sans)}
 .site-footer.is-open {box-shadow:0 -10px 28px #332f3f12}
 .footer-handle {order:2;display:flex;align-items:center;gap:clamp(12px,2vw,36px);width:100%;min-height:calc(var(--strip) - 1px + env(safe-area-inset-bottom));padding:0 var(--side) env(safe-area-inset-bottom);border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:550 11px/1.25 var(--sans)}

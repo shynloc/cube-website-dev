@@ -25,11 +25,11 @@ for i, image in enumerate(doc.select('.ep-cover img'),1):
     names[image['data-page-src']] = f'podcast-{6-i:02d}'
 for i, image in enumerate(doc.select('.salon-pictures img'),1):
     names[image['data-page-src']] = f'salon-{i:02d}'
+names[doc.select_one('.event-extra-photo img')['data-page-src']] = 'salon-carousel-extra'
+names[doc.select_one('.salon-wechat img')['data-page-src']] = 'salon-wechat'
+for poster in doc.select('.global-next-posters button'):
+    names[poster.img['data-page-src']] = 'global-next-2027-'+poster['data-poster']
 names[doc.select_one('.qr-mini img')['data-page-src']] = 'join-wechat'
-film = doc.select_one('.liquid-film')
-names[film['data-page-poster']] = 'team-liquid-poster'
-names[film['data-src']] = 'team-liquid'
-names[doc.find(lambda tag: tag.name and tag.name.lower()=='feimage')['data-page-href']] = 'glass-normals'
 names[doc.select_one('.service-thumb img')['data-page-src']] = 'brand-wall-cover'
 pattern = re.compile(r'data:([\w/+.-]+);base64,([A-Za-z0-9/+=]+)')
 files = {}
@@ -38,7 +38,7 @@ def replace(match):
     if uri in files:
         return public + files[uri]
     mime = match[1]
-    label = names.get(uri) or {'font/woff2':'editorial','image/png':'glass-grain'}[mime]
+    label = names.get(uri) or {'font/woff2':'editorial'}[mime]
     ext = {'image/webp':'webp','image/jpeg':'jpg','image/png':'png','video/mp4':'mp4','font/woff2':'woff2'}[mime]
     raw = b64decode(match[2],validate=True)
     name = f'{label}-{sha256(raw).hexdigest()[:10]}.{ext}'

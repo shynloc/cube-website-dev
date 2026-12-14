@@ -1,4 +1,5 @@
 """Check both the native reading flow and direct navigation on the eight-page canvas."""
+import json
 from pathlib import Path
 import sys
 
@@ -6,9 +7,11 @@ from playwright.sync_api import sync_playwright
 
 
 root = Path(__file__).resolve().parents[1]
+person_count=len(json.loads((root/'work'/'people.json').read_text(encoding='utf-8')))
 url = sys.argv[1] if len(sys.argv) > 1 else (root/'outputs/六面交互原型/index.html').as_uri()
 order = ['home', 'team', 'events', 'join', 'story', 'services', 'content', 'tech']
 names = ['首页', '团队', '活动', '加入', '故事', '商业', '内容', '技术']
+nav_labels = ['社区愿景', '主理人与导师', '社群子品牌', '线下活动', 'Space 回放', '加入社群']
 positions = {'content': (0,-1), 'services': (-1,0), 'home': (0,0), 'tech': (1,0),
              'team': (0,1), 'events': (0,2), 'join': (0,3), 'story': (0,4)}
 active = '.page:not([inert])'
@@ -23,6 +26,21 @@ def ready(page, face):
 def check(page,face):
     page.wait_for_function("f=>document.querySelector('.page:not([inert])')?.dataset.page===f",arg=face,timeout=3500)
     assert page.locator('.mini a[aria-current]').get_attribute('href')=='#'+face
+
+def follow_link(page, face, touch=False):
+    link=page.locator(f'.main-nav [href="#{face}"]')
+    if not link.count():
+        toggle=page.locator('.cube-toggle')
+        if touch:
+            toggle.tap()
+        else:
+            toggle.press('Enter')
+        link=page.locator(f'.mini [href="#{face}"]')
+    if touch:
+        link.tap()
+    else:
+        link.click()
+
 
 def geometry(page):
     page.wait_for_function("document.querySelector('.cube-toggle').getAttribute('aria-expanded')==='true'")
@@ -53,8 +71,8 @@ with sync_playwright() as pw:
     ready(p,'home')
     assert p.locator('.wordmark').inner_text()=='AI立方'
     assert p.locator('.wordmark .brand-tile').evaluate('e=>getComputedStyle(e).backgroundSize')=='contain'
-    assert p.locator('.main-nav a').evaluate_all("links=>links.map(a=>a.getAttribute('aria-label'))")==names
-    assert p.locator('.sitemap a').all_text_contents()==names
+    assert p.locator('.main-nav a').evaluate_all("links=>links.map(a=>a.getAttribute('aria-label'))")==nav_labels
+    assert p.locator('.sitemap a').all_text_contents()==nav_labels+['我们的故事']
     assert p.locator('meta[name="application-version"]').get_attribute('content')=='1.1-beta'
     net=p.locator('.mini')
     toggle=p.locator('.cube-toggle')
@@ -77,7 +95,7 @@ with sync_playwright() as pw:
         p.locator(f'.lab-switch label[for="lab-{case}"]').click()
         assert p.locator('.lab-sheet:visible').get_attribute('data-case')==case
     for face in order:
-        p.locator(f'.main-nav [href="#{face}"]').click()
+        follow_link(p,face)
         check(p,face)
         if face in ('content','tech'):
             artwork=p.locator(active+' .chapter-art')
@@ -85,10 +103,10 @@ with sync_playwright() as pw:
             assert artwork.evaluate('image=>image.naturalWidth>=1000 && image.alt.length>0')
     assert p.locator('.press-desk article').count()==3
     assert p.locator('.press-cover a').get_attribute('href').startswith('https://')
-    assert p.locator('#title-services').inner_text()=='商业'
+    assert p.locator('#title-services').inner_text()=='社群子品牌'
     assert p.locator('[data-page="services"] .brand-cell').count()==25
-    assert p.locator('[data-page="team"] .roster-portrait img').count()==13
-    assert p.locator('[data-page="story"] .chronicle details').count()>0
+    assert p.locator('[data-page="team"] .roster-portrait img').count()==person_count
+    assert p.locator('[data-page="story"] .story-timeline > li').count()==4
 
     p.locator('.main-nav [href="#home"]').click()
     p.mouse.move(220,210)
@@ -130,7 +148,7 @@ with sync_playwright() as pw:
         geometry(phone)
         phone.locator('.mini [href="#story"]').tap();check(phone,'story')
         for face in order:
-            phone.locator(f'.main-nav [href="#{face}"]').tap()
+            follow_link(phone,face,touch=True)
             check(phone,face)
             assert phone.locator(active).evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(width,face)
     assert not errors,errors

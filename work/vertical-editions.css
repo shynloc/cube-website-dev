@@ -64,7 +64,5 @@
 @media(max-width:660px){
   .lab-head .folio-title br,.press-head .folio-title br {display:initial}
   .lab-head .folio-title em,.press-head .folio-title em {white-space:nowrap}
-  .bar .main-nav {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
-  .bar .main-nav a {justify-content:center;padding-inline:0;font-size:clamp(.8rem,3.5vw,1rem)}
   .lab-sheet li {grid-template-columns:auto minmax(0,1fr);gap:2px .8em}.lab-sheet li span{grid-column:2}
 }

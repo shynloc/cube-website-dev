@@ -13,19 +13,9 @@ const byId = new Map(faces.map(face=>[face.id,face]));
 const wheelOrder=faces;
 
 function loadPageMedia(root){
-  for(const image of root.querySelectorAll('img[data-page-src]')){
+  const scope=root.hasAttribute('data-standalone-reading')?root.querySelector('[data-standalone-page]'):root;
+  for(const image of scope.querySelectorAll('img[data-page-src]')){
     image.src=image.dataset.pageSrc;
     image.removeAttribute('data-page-src');
-  }
-  const film=root.querySelector('video[data-page-poster]');
-  if(film){
-    film.poster=film.dataset.pagePoster;
-    film.removeAttribute('data-page-poster');
-    const rim=document.querySelector('#vp31147-rim [data-page-href]');
-    if(rim){
-      rim.setAttribute('href',rim.getAttribute('data-page-href'));
-      rim.removeAttribute('data-page-href');
-    }
-    root.classList.add('team-media-ready');
   }
 }

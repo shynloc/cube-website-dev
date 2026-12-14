@@ -3,9 +3,12 @@ const footer = dock.querySelector('.site-footer');
 const handle = footer.querySelector('.footer-handle');
 const drawer = footer.querySelector('.drawer');
 const siteMap = footer.querySelector('.sitemap');
-for (const face of faces) {
-  const link = anchor(face);
-  link.textContent = face.name;
+const siteLinks = [...document.querySelectorAll('.main-nav a')].map(link=>[link.hash,link.getAttribute('aria-label')]);
+siteLinks.push(['#story','我们的故事']);
+for (const [hash,label] of siteLinks) {
+  const link=document.createElement('a');
+  link.href=hash;
+  link.textContent=label;
   siteMap.append(link);
 }
 
@@ -43,10 +46,11 @@ document.addEventListener('keydown', event => {
   }
 });
 siteMap.addEventListener('click', event => {
-  if (!event.target.closest('a') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link=event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   displayFooter(false);
   // The site's normal hash handler runs on document; give keyboard users its destination.
-  if (event.detail === 0) requestAnimationFrame(() => panels.get(active.id).focus({preventScroll:true}));
+  if (event.detail === 0 && !link.hash.includes('/')) requestAnimationFrame(() => panels.get(active.id).focus({preventScroll:true}));
 });
 const cubeNav=dock.querySelector('.cube-nav');
 const cubeToggle=cubeNav.querySelector('.cube-toggle');

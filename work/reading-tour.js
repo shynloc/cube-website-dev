@@ -3,6 +3,7 @@ function canReadFurther(panel,direction){
   return direction>0 ? panel.scrollHeight-panel.clientHeight-panel.scrollTop>1 : panel.scrollTop>1;
 }
 function turnPage(direction){
+  if(panels.get(active.id).hasAttribute('data-standalone-reading'))return;
   const next=wheelOrder[wheelOrder.indexOf(active)+direction];
   if(next)navigate(next,true,null,direction<0?'bottom':'top');
 }
@@ -10,7 +11,7 @@ const wheelBurst={lastAt:-Infinity,direction:0,pixels:0,reading:false,turned:fal
 window.addEventListener('wheel',event=>{
   if(reader.open || document.getElementById('arrival') || event.defaultPrevented ||
      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-     event.target.closest?.('.site-footer,input,select,textarea,[contenteditable="true"]'))return;
+     event.target.closest?.('.site-footer,.image-preview,input,select,textarea,[contenteditable="true"]'))return;
   const mode=event.deltaMode,dy=event.deltaY;
   if(!dy || Math.abs(event.deltaX)>=Math.abs(dy))return;
   const now=performance.now(),direction=Math.sign(dy);
@@ -42,7 +43,7 @@ window.addEventListener('wheel',event=>{
 document.addEventListener('keydown',event=>{
   if(reader.open || document.getElementById('arrival') || event.defaultPrevented ||
      event.altKey || event.metaKey || event.ctrlKey ||
-     event.target.closest('.bottom-dock,.cube-input,input,textarea,select,[contenteditable="true"]'))return;
+     event.target.closest('.bottom-dock,.cube-input,.image-preview,input,textarea,select,[contenteditable="true"]'))return;
   const key=event.key;
   if(event.shiftKey && key!==' ')return;
   if(key===' ' && event.target.closest('button,a,summary'))return;
@@ -63,6 +64,7 @@ stage.addEventListener('touchstart',event=>{
   edgeTouch=null;
   if(event.touches.length!==1 || event.target.closest('.cube-input,input,select,textarea,label'))return;
   const panel=panels.get(active.id),touch=event.touches[0];
+  if(panel.hasAttribute('data-standalone-reading'))return;
   edgeTouch={id:active.id,x:touch.clientX,y:touch.clientY,
     top:!canReadFurther(panel,-1),bottom:!canReadFurther(panel,1)};
 },{passive:true});
@@ -82,8 +84,9 @@ stage.addEventListener('touchcancel',()=>{edgeTouch=null;},{passive:true});
 // The camera follows the actual grid coordinates, including across a diagonal.
 stage.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse' || !e.isPrimary || gesture ||
-     e.target.closest('.cube-input,input,select,textarea,label,button,summary'))return;
+     e.target.closest('.cube-input,.event-viewport,input,select,textarea,label,button,summary'))return;
   const panel=panels.get(active.id);
+  if(panel.hasAttribute('data-standalone-reading'))return;
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,from:active,dragging:false,
     atTop:!canReadFurther(panel,-1),atBottom:!canReadFurther(panel,1)};
 });

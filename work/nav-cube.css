@@ -4,9 +4,6 @@
   width:calc(3 * var(--cell));height:calc(6 * var(--cell));pointer-events:none;
   --paper-tile:#faf8f1ee;--tile-ink:#24212a;--tile-edge:#76717c;
 }
-.cube-nav:has(.tile[data-target="team"][aria-current]) {
-  --paper-tile:#28273be8;--tile-ink:#fffaff;--tile-edge:#b1a7bc;
-}
 .cube-nav.is-open {pointer-events:auto}
 .cube-toggle {
   position:absolute;right:0;bottom:0;z-index:2;width:calc(1.62 * var(--cell));height:calc(1.75 * var(--cell));
